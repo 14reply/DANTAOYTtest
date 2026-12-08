@@ -45,6 +45,7 @@
         overflow: hidden;
       }
 
+      /* 滑鼠跟隨金黃光圈：高頻軌跡取樣 + rAF 逐幀同步、零延遲、穿透點擊、不干擾操作 */
       #mouse-cursor-glow {
         position: fixed;
         top: 0;
@@ -54,10 +55,12 @@
         border-radius: 50%;
         background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, rgba(245, 158, 11, 0.15) 45%, rgba(245, 158, 11, 0) 70%);
         pointer-events: none;
-        transform: translate(-50%, -50%);
+        opacity: 0;
+        transform: translate3d(-9999px, -9999px, 0);
         z-index: 9999;
-        transition: transform 0.06s ease-out;
-        mix-blend-mode: screen;
+        transition: opacity 0.08s linear;
+        will-change: transform, opacity;
+        contain: layout style;
       }
 
       #v2-control-wrapper {
@@ -675,10 +678,110 @@
     <!-- Drops v2 靈氣水滴粒子背景畫布容器 -->
     <div id="drops-canvas-container"></div>
 
-    <!-- 柔和半透明金黃光圈 -->
-    <div id="mouse-cursor-glow"></div>
+    <!-- 柔和半透明金黃光圈（pointer-events: none 不干擾操作） -->
+    <div id="mouse-cursor-glow" aria-hidden="true"></div>
 
     <div id="root"></div>
+
+    <!-- 原生 JavaScript 滑鼠跟隨金黃光圈控制器（rAF + CoalescedEvents 高速移動同步） -->
+    <script>
+      (function initMouseCursorGlow() {
+        const glowEl = document.getElementById('mouse-cursor-glow');
+        if (!glowEl) return;
+
+        const HALF_SIZE = 100;
+        let latestX = -9999;
+        let latestY = -9999;
+        let rafId = null;
+        let hasMoved = false;
+
+        const applyTransform = (x, y) => {
+          glowEl.style.transform = `translate3d(${x - HALF_SIZE}px, ${y - HALF_SIZE}px, 0)`;
+        };
+
+        const tick = () => {
+          rafId = null;
+          if (!hasMoved) return;
+          applyTransform(latestX, latestY);
+        };
+
+        const queueSync = (x, y, immediate = false) => {
+          latestX = x;
+          latestY = y;
+
+          if (!hasMoved) {
+            hasMoved = true;
+            glowEl.style.opacity = '1';
+          }
+
+          if (immediate) {
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            applyTransform(latestX, latestY);
+            return;
+          }
+
+          if (rafId === null) {
+            rafId = requestAnimationFrame(tick);
+          }
+        };
+
+        const handlePointerMove = (event) => {
+          if (event.pointerType && event.pointerType !== 'mouse') return;
+
+          if (typeof event.getCoalescedEvents === 'function') {
+            const coalesced = event.getCoalescedEvents();
+            if (coalesced && coalesced.length > 0) {
+              const last = coalesced[coalesced.length - 1];
+              queueSync(last.clientX, last.clientY, false);
+              return;
+            }
+          }
+
+          queueSync(event.clientX, event.clientY, false);
+        };
+
+        window.addEventListener('pointermove', handlePointerMove, { passive: true });
+        window.addEventListener('mousemove', handlePointerMove, { passive: true });
+
+        window.addEventListener(
+          'pointerdown',
+          (event) => {
+            if (event.pointerType === 'touch') {
+              hasMoved = false;
+              glowEl.style.opacity = '0';
+              if (rafId !== null) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+              }
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          'touchstart',
+          () => {
+            hasMoved = false;
+            glowEl.style.opacity = '0';
+          },
+          { passive: true }
+        );
+
+        document.addEventListener('mouseleave', () => {
+          glowEl.style.opacity = '0';
+        });
+
+        document.addEventListener('mouseenter', (event) => {
+          if (hasMoved && typeof event.clientX === 'number' && typeof event.clientY === 'number') {
+            queueSync(event.clientX, event.clientY, true);
+            glowEl.style.opacity = '1';
+          }
+        });
+      })();
+    </script>
 
     <!-- 5. 依賴順序載入 ./js/*.js 模組 -->
     <script src="./js/drops-configuration.js"></script>
