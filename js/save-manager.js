@@ -1,0 +1,775 @@
+// =========================================================================
+// 💾 save-manager.js — 存檔、讀檔、活躍天數與累計資料管理模組
+// 適用於《紅塵內功》Web 遊戲（支援 IndexedDB、存檔密鑰編解碼、舊檔正規化與合併）
+// =========================================================================
+
+(function (global) {
+  "use strict";
+
+  const DB_NAME = "WuxiaDB";
+  const DB_VERSION = 1;
+  const STORE_SAVES = "saves";
+  const STORE_META = "meta";
+  const KEY_ACTIVE_ID = "active_id";
+
+  const DEFAULT_TITLE_LIST = [
+    "凡人一枚",
+    "無瘋不起浪",
+    "九天尊者",
+    "求勝率大師",
+    "太極宗師",
+    "逍遙散人",
+    "損壽魔尊"
+  ];
+
+  const DEFAULT_SKILL_IDS = [
+    "sk_1", "sk_2", "sk_3", "sk_4", "sk_5", "sk_6",
+    "sk_7", "sk_8", "sk_9", "sk_10", "sk_11", "sk_12"
+  ];
+
+  const DEFAULT_SLOT_KEYS = ["weapon", "helmet", "armor", "boots", "ring", "relic"];
+
+  const DEFAULT_STREAK_MILESTONES = [
+    { days: 1, title: "初入仙途・首日簽到", coins: 150, stones: 1, desc: "靈氣 +150、進階書 x1" },
+    { days: 3, title: "三日築基・持之以恆", coins: 500, stones: 3, desc: "靈氣 +500、進階書 x3" },
+    { days: 7, title: "七星連珠・週期圓滿", coins: 1500, stones: 6, desc: "靈氣 +1,500、進階書 x6" },
+    { days: 14, title: "半月凝丹・道心穩固", coins: 4000, stones: 12, desc: "靈氣 +4,000、進階書 x12" },
+    { days: 30, title: "月圓合道・不滅金身", coins: 12000, stones: 25, desc: "靈氣 +12,000、進階書 x25" }
+  ];
+
+  /**
+   * 取得本地日期鍵值（YYYY-MM-DD）
+   * @param {number} [ts=Date.now()]
+   * @returns {string}
+   */
+  function getLocalDateKey(ts = Date.now()) {
+    const d = new Date(ts);
+    if (Number.isNaN(d.getTime())) {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  /**
+   * 初始化 IndexedDB 資料庫
+   * @returns {Promise<IDBDatabase>}
+   */
+  function initDB() {
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === "undefined") {
+        reject(new Error("目前環境不支援 IndexedDB"));
+        return;
+      }
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+      request.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_SAVES)) {
+          db.createObjectStore(STORE_SAVES, { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains(STORE_META)) {
+          db.createObjectStore(STORE_META, { keyPath: "key" });
+        }
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  /**
+   * 建立預設新角色帳號結構
+   * @param {string} [name="無名凡人"]
+   * @param {string} [title="凡人一枚"]
+   * @param {string[]} [skillIds=DEFAULT_SKILL_IDS]
+   * @returns {object}
+   */
+  function createInitialAccount(name = "無名凡人", title = DEFAULT_TITLE_LIST[0], skillIds = DEFAULT_SKILL_IDS) {
+    const todayKey = getLocalDateKey();
+    const baseSkills = Array.isArray(skillIds) && skillIds.length > 0
+      ? skillIds.map((id) => ({ id, learned: id === "sk_1", level: 1 }))
+      : DEFAULT_SKILL_IDS.map((id) => ({ id, learned: id === "sk_1", level: 1 }));
+
+    return {
+      id: "acc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      createdAt: Date.now(),
+      activeDays: [todayKey],
+      dailyActivity: {
+        [todayKey]: { kills: 0, coins: 0, exp: 0, logins: 1 }
+      },
+      claimedStreakMilestones: [],
+      claimedNewbiePacks: [],
+      totalKills: 0,
+      totalCoinsEarned: 200,
+      unlockedMaps: ["map_1", "map_2"],
+      completedTrials: [],
+      reincarnation: {
+        isReincarnated: false,
+        count: 0,
+        hasLittleSpirit: false,
+        clearedSamsaraMap: false
+      },
+      player: {
+        name,
+        title,
+        level: 1,
+        exp: 0,
+        maxExp: 100,
+        hp: 200,
+        maxHp: 200,
+        mp: 100,
+        maxMp: 100,
+        baseAtk: 25,
+        baseDef: 8,
+        critChance: 0.05,
+        critDmg: 1.5,
+        dodgeChance: 0.05,
+        coins: 200,
+        enhanceStones: 5
+      },
+      equipment: {
+        weapon: { id: "eq_w1", name: "魔幻夢境地圖", slot: "weapon", rarity: "common", atk: 10, def: 0, enhance: 0 },
+        helmet: null,
+        armor: { id: "eq_a1", name: "粗布麻衣", slot: "armor", rarity: "common", atk: 0, def: 5, enhance: 0 },
+        boots: null,
+        ring: null,
+        relic: null
+      },
+      inventory: [
+        { id: "pot_1", name: "緗蛋吐司", type: "potion", hpRestore: 250, count: 3, desc: "回復 250 點生命值" },
+        { id: "pot_2", name: "真緗咖啡", type: "potion", mpRestore: 120, count: 2, desc: "回復 120 點內力值" }
+      ],
+      skills: baseSkills,
+      equippedCards: []
+    };
+  }
+
+  /**
+   * 正規化單一帳號資料（相容舊版存檔欄位與缺漏屬性）
+   * @param {object} rawAcc
+   * @param {number} [index=0]
+   * @param {Array<object>} [skillCatalog] - 可選傳入 SKILLS_DATABASE 以補全完整技能物件
+   * @returns {object}
+   */
+  function normalizeAccount(rawAcc, index = 0, skillCatalog = null) {
+    const safeName = rawAcc?.player?.name ? String(rawAcc.player.name) : `過客_${index + 1}`;
+    const safeTitle = rawAcc?.player?.title ? String(rawAcc.player.title) : DEFAULT_TITLE_LIST[0];
+    const base = createInitialAccount(safeName, safeTitle);
+
+    const rawPlayer = rawAcc?.player && typeof rawAcc.player === "object" ? rawAcc.player : {};
+    const mergedPlayer = {
+      ...base.player,
+      ...rawPlayer,
+      name: safeName,
+      title: safeTitle,
+      level: Math.max(1, Number(rawPlayer.level) || 1),
+      exp: Math.max(0, Number(rawPlayer.exp) || 0),
+      maxExp: Math.max(10, Number(rawPlayer.maxExp) || 100),
+      maxHp: Math.max(1, Number(rawPlayer.maxHp) || 200),
+      maxMp: Math.max(0, Number(rawPlayer.maxMp) || 100),
+      baseAtk: Math.max(1, Number(rawPlayer.baseAtk) || 25),
+      baseDef: Math.max(0, Number(rawPlayer.baseDef) || 8),
+      critChance: Math.max(0, Number(rawPlayer.critChance ?? 0.05) || 0),
+      critDmg: Math.max(1, Number(rawPlayer.critDmg ?? 1.5) || 1.5),
+      dodgeChance: Math.max(0, Number(rawPlayer.dodgeChance ?? 0.05) || 0),
+      coins: Math.max(0, Number(rawPlayer.coins) || 0),
+      enhanceStones: Math.max(0, Number(rawPlayer.enhanceStones) || 0)
+    };
+    mergedPlayer.hp = Math.min(mergedPlayer.maxHp, Math.max(0, Number(rawPlayer.hp ?? mergedPlayer.maxHp) || 0));
+    mergedPlayer.mp = Math.min(mergedPlayer.maxMp, Math.max(0, Number(rawPlayer.mp ?? mergedPlayer.maxMp) || 0));
+
+    // 正規化武功技能
+    const rawSkills = Array.isArray(rawAcc?.skills) ? rawAcc.skills : [];
+    const learnedMap = new Map();
+    rawSkills.forEach((s) => {
+      if (typeof s === "string") {
+        learnedMap.set(s, { learned: true, level: 1 });
+      } else if (s && typeof s === "object" && s.id) {
+        learnedMap.set(s.id, {
+          learned: Boolean(s.learned),
+          level: Math.max(1, Number(s.level) || 1)
+        });
+      }
+    });
+
+    let normalizedSkills;
+    if (Array.isArray(skillCatalog) && skillCatalog.length > 0) {
+      normalizedSkills = skillCatalog.map((baseSk) => {
+        const entry = learnedMap.get(baseSk.id);
+        const isLearned = baseSk.id === "sk_1" ? true : Boolean(entry?.learned);
+        return {
+          ...baseSk,
+          learned: isLearned,
+          level: entry?.level || baseSk.level || 1
+        };
+      });
+    } else {
+      const allIds = Array.from(new Set([...DEFAULT_SKILL_IDS, ...learnedMap.keys()]));
+      normalizedSkills = allIds.map((id) => {
+        const entry = learnedMap.get(id);
+        return {
+          id,
+          learned: id === "sk_1" ? true : Boolean(entry?.learned),
+          level: entry?.level || 1
+        };
+      });
+    }
+
+    // 正規化裝備欄位
+    const normalizedEq = { ...base.equipment };
+    if (rawAcc?.equipment && typeof rawAcc.equipment === "object") {
+      DEFAULT_SLOT_KEYS.forEach((slot) => {
+        const item = rawAcc.equipment[slot];
+        if (item && typeof item === "object") {
+          normalizedEq[slot] = {
+            ...item,
+            slot,
+            type: item.type || "equip",
+            rarity: item.rarity || "common",
+            atk: Number(item.atk) || 0,
+            def: Number(item.def) || 0,
+            enhance: Number(item.enhance) || 0
+          };
+        } else {
+          normalizedEq[slot] = null;
+        }
+      });
+    }
+
+    // 正規化活躍天數與每日歷練紀錄
+    const createdAt = Number(rawAcc?.createdAt) || Date.now();
+    const todayKey = getLocalDateKey();
+    const normDays = Array.isArray(rawAcc?.activeDays) && rawAcc.activeDays.length > 0
+      ? Array.from(new Set([...rawAcc.activeDays.filter(Boolean), todayKey])).sort()
+      : Array.from(new Set([getLocalDateKey(createdAt), todayKey])).sort();
+
+    const normDaily = {};
+    if (rawAcc?.dailyActivity && typeof rawAcc.dailyActivity === "object") {
+      Object.entries(rawAcc.dailyActivity).forEach(([dateKey, act]) => {
+        if (!dateKey || !act || typeof act !== "object") return;
+        normDaily[dateKey] = {
+          kills: Math.max(0, Number(act.kills) || 0),
+          coins: Math.max(0, Number(act.coins) || 0),
+          exp: Math.max(0, Number(act.exp) || 0),
+          logins: Math.max(1, Number(act.logins) || 1)
+        };
+      });
+    }
+    normDays.forEach((d) => {
+      if (!normDaily[d]) {
+        normDaily[d] = { kills: 0, coins: 0, exp: 0, logins: 1 };
+      }
+    });
+
+    const totalKills = Math.max(0, Number(rawAcc?.totalKills) || 0);
+    const totalCoinsEarned = Math.max(
+      mergedPlayer.coins,
+      Number(rawAcc?.totalCoinsEarned) || 0
+    );
+
+    return {
+      ...base,
+      id: rawAcc?.id ? String(rawAcc.id) : `${base.id}_${index}`,
+      createdAt,
+      activeDays: normDays,
+      dailyActivity: normDaily,
+      claimedStreakMilestones: Array.isArray(rawAcc?.claimedStreakMilestones)
+        ? Array.from(new Set(rawAcc.claimedStreakMilestones.map(Number).filter((n) => !Number.isNaN(n))))
+        : [],
+      claimedNewbiePacks: Array.isArray(rawAcc?.claimedNewbiePacks)
+        ? Array.from(new Set(rawAcc.claimedNewbiePacks))
+        : [],
+      totalKills,
+      totalCoinsEarned,
+      unlockedMaps: Array.isArray(rawAcc?.unlockedMaps) && rawAcc.unlockedMaps.length > 0
+        ? Array.from(new Set(["map_1", "map_2", ...rawAcc.unlockedMaps]))
+        : ["map_1", "map_2"],
+      completedTrials: Array.isArray(rawAcc?.completedTrials)
+        ? Array.from(new Set(rawAcc.completedTrials))
+        : [],
+      reincarnation: {
+        isReincarnated: Boolean(rawAcc?.reincarnation?.isReincarnated),
+        count: Math.max(0, Number(rawAcc?.reincarnation?.count) || 0),
+        hasLittleSpirit: Boolean(rawAcc?.reincarnation?.hasLittleSpirit),
+        clearedSamsaraMap: Boolean(rawAcc?.reincarnation?.clearedSamsaraMap)
+      },
+      player: mergedPlayer,
+      equipment: normalizedEq,
+      inventory: Array.isArray(rawAcc?.inventory) ? rawAcc.inventory : base.inventory,
+      skills: normalizedSkills,
+      equippedCards: Array.isArray(rawAcc?.equippedCards)
+        ? Array.from(new Set(rawAcc.equippedCards)).slice(0, 2)
+        : []
+    };
+  }
+
+  /**
+   * 記錄今日活躍簽到與每日/累計歷練資料
+   * @param {object} acc
+   * @param {object} [delta={}] - { kills, coins, exp, logins, dateKey }
+   * @returns {object}
+   */
+  function recordActivity(acc, delta = {}) {
+    if (!acc || typeof acc !== "object") return acc;
+    const dateKey = delta.dateKey || getLocalDateKey();
+    const killsAdd = Math.max(0, Number(delta.kills) || 0);
+    const coinsAdd = Math.max(0, Number(delta.coins) || 0);
+    const expAdd = Math.max(0, Number(delta.exp) || 0);
+    const loginsAdd = Math.max(0, Number(delta.logins) || 0);
+
+    const prevDays = Array.isArray(acc.activeDays) && acc.activeDays.length > 0
+      ? acc.activeDays
+      : [getLocalDateKey(acc.createdAt || Date.now())];
+    const nextDays = Array.from(new Set([...prevDays, dateKey])).sort();
+
+    const prevDaily = acc.dailyActivity && typeof acc.dailyActivity === "object" ? acc.dailyActivity : {};
+    const curDay = prevDaily[dateKey] || { kills: 0, coins: 0, exp: 0, logins: 1 };
+
+    const nextDaily = {
+      ...prevDaily,
+      [dateKey]: {
+        kills: Math.max(0, (Number(curDay.kills) || 0) + killsAdd),
+        coins: Math.max(0, (Number(curDay.coins) || 0) + coinsAdd),
+        exp: Math.max(0, (Number(curDay.exp) || 0) + expAdd),
+        logins: Math.max(1, (Number(curDay.logins) || 1) + loginsAdd)
+      }
+    };
+
+    const nextTotalKills = Math.max(0, (Number(acc.totalKills) || 0) + killsAdd);
+    const nextTotalCoinsEarned = Math.max(
+      Number(acc.player?.coins) || 0,
+      (Number(acc.totalCoinsEarned) || 0) + coinsAdd
+    );
+
+    return {
+      ...acc,
+      activeDays: nextDays,
+      dailyActivity: nextDaily,
+      totalKills: nextTotalKills,
+      totalCoinsEarned: nextTotalCoinsEarned
+    };
+  }
+
+  /**
+   * 計算活躍天數、歷練總天數、活躍率與連續登入天數
+   * @param {object} acc
+   * @param {number} [nowTs=Date.now()]
+   * @returns {{
+   *   totalDays: number,
+   *   activeDaysCount: number,
+   *   activeRate: number,
+   *   uniqueDays: string[],
+   *   currentStreak: number,
+   *   maxStreak: number
+   * }}
+   */
+  function getPlayDaysStats(acc, nowTs = Date.now()) {
+    const created = Number(acc?.createdAt) || nowTs;
+    const totalDays = Math.max(1, Math.floor((nowTs - created) / (1000 * 60 * 60 * 24)) + 1);
+    const todayKey = getLocalDateKey(nowTs);
+    const rawDays = Array.isArray(acc?.activeDays) && acc.activeDays.length > 0
+      ? acc.activeDays
+      : [getLocalDateKey(created)];
+    const uniqueDays = Array.from(new Set([...rawDays.filter(Boolean), todayKey])).sort();
+    const activeDaysCount = Math.min(totalDays, Math.max(1, uniqueDays.length));
+    const activeRate = Math.min(100, Math.round((activeDaysCount / totalDays) * 100));
+
+    const daySet = new Set(uniqueDays);
+    let currentStreak = 0;
+    const cursor = new Date(nowTs);
+    while (daySet.has(getLocalDateKey(cursor.getTime()))) {
+      currentStreak++;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    currentStreak = Math.max(1, currentStreak);
+
+    let maxStreak = 1;
+    let run = 1;
+    for (let i = 1; i < uniqueDays.length; i++) {
+      const prevDate = new Date(uniqueDays[i - 1] + "T00:00:00");
+      const currDate = new Date(uniqueDays[i] + "T00:00:00");
+      const diffDays = Math.round((currDate - prevDate) / 86400000);
+      if (diffDays === 1) {
+        run++;
+        if (run > maxStreak) maxStreak = run;
+      } else {
+        run = 1;
+      }
+    }
+    maxStreak = Math.max(maxStreak, currentStreak);
+
+    return {
+      totalDays,
+      activeDaysCount,
+      activeRate,
+      uniqueDays,
+      currentStreak,
+      maxStreak
+    };
+  }
+
+  /**
+   * 計算累計與日均效率指標
+   * @param {object} acc
+   * @param {"active"|"total"} [basis="active"]
+   * @param {number} [nowTs=Date.now()]
+   */
+  function getCumulativeMetrics(acc, basis = "active", nowTs = Date.now()) {
+    const dayStats = getPlayDaysStats(acc, nowTs);
+    const denomDays = basis === "total" ? dayStats.totalDays : dayStats.activeDaysCount;
+    const player = acc?.player || {};
+    const skills = Array.isArray(acc?.skills) ? acc.skills : [];
+
+    const learnedSkillCount = skills.filter((s) => Boolean(s && s.learned)).length;
+    const totalSkillLevel = skills.reduce((sum, s) => sum + (s && s.learned ? (Number(s.level) || 1) : 0), 0);
+    const totalKills = Math.max(0, Number(acc?.totalKills) || 0);
+    const totalCoinsEarned = Math.max(Number(player.coins) || 0, Number(acc?.totalCoinsEarned) || 0);
+    const level = Math.max(1, Number(player.level) || 1);
+
+    return {
+      ...dayStats,
+      basis,
+      denomDays,
+      level,
+      learnedSkillCount,
+      totalSkillLevel,
+      totalKills,
+      totalCoinsEarned,
+      avgLevelPerDay: Number(((level - 1) / denomDays).toFixed(2)),
+      avgCoinsPerDay: Math.round(totalCoinsEarned / denomDays),
+      avgKillsPerDay: Number((totalKills / denomDays).toFixed(1)),
+      avgSkillsPerDay: Number((learnedSkillCount / denomDays).toFixed(2))
+    };
+  }
+
+  /**
+   * 建立近 N 週日曆熱力圖矩陣
+   * @param {object} acc
+   * @param {number} [totalWeeks=12]
+   * @param {number} [nowTs=Date.now()]
+   */
+  function buildActivityHeatmap(acc, totalWeeks = 12, nowTs = Date.now()) {
+    const dailyMap = acc?.dailyActivity && typeof acc.dailyActivity === "object" ? acc.dailyActivity : {};
+    const { uniqueDays } = getPlayDaysStats(acc, nowTs);
+    const activeSet = new Set(uniqueDays);
+
+    const todayObj = new Date(nowTs);
+    const todayKey = getLocalDateKey(todayObj.getTime());
+    const todayDow = todayObj.getDay();
+
+    const gridEndDate = new Date(todayObj);
+    gridEndDate.setDate(todayObj.getDate() + (6 - todayDow));
+
+    const gridStartDate = new Date(gridEndDate);
+    gridStartDate.setDate(gridEndDate.getDate() - (totalWeeks * 7 - 1));
+
+    const weeks = [];
+    const cursorDate = new Date(gridStartDate);
+
+    for (let w = 0; w < totalWeeks; w++) {
+      const weekCells = [];
+      for (let d = 0; d < 7; d++) {
+        const key = getLocalDateKey(cursorDate.getTime());
+        const isFuture = cursorDate > todayObj;
+        const act = dailyMap[key];
+        const isActive = activeSet.has(key) || Boolean(act);
+        const kills = Number(act?.kills) || 0;
+
+        let intensity = 0;
+        if (!isFuture && isActive) {
+          if (kills >= 15) intensity = 4;
+          else if (kills >= 6) intensity = 3;
+          else if (kills >= 1) intensity = 2;
+          else intensity = 1;
+        }
+
+        weekCells.push({
+          key,
+          isFuture,
+          isToday: key === todayKey,
+          isActive,
+          kills,
+          coins: Number(act?.coins) || 0,
+          exp: Number(act?.exp) || 0,
+          logins: Number(act?.logins) || (isActive ? 1 : 0),
+          intensity
+        });
+        cursorDate.setDate(cursorDate.getDate() + 1);
+      }
+      weeks.push(weekCells);
+    }
+
+    return weeks;
+  }
+
+  /**
+   * 領取連續登入里程碑獎勵
+   * @param {object} acc
+   * @param {object} milestone - { days, title, coins, stones, desc }
+   * @param {number} [nowTs=Date.now()]
+   * @returns {{ ok: boolean, reason?: string, account?: object }}
+   */
+  function claimStreakMilestone(acc, milestone, nowTs = Date.now()) {
+    if (!acc || !milestone) {
+      return { ok: false, reason: "INVALID_PARAMS" };
+    }
+    const { currentStreak } = getPlayDaysStats(acc, nowTs);
+    const claimed = Array.isArray(acc.claimedStreakMilestones) ? acc.claimedStreakMilestones : [];
+
+    if (claimed.includes(milestone.days)) {
+      return { ok: false, reason: "ALREADY_CLAIMED" };
+    }
+    if (currentStreak < milestone.days) {
+      return { ok: false, reason: "INSUFFICIENT_STREAK", currentStreak, requiredDays: milestone.days };
+    }
+
+    const coinsAdd = Math.max(0, Number(milestone.coins) || 0);
+    const stonesAdd = Math.max(0, Number(milestone.stones) || 0);
+    const withActivity = recordActivity(acc, { coins: coinsAdd, dateKey: getLocalDateKey(nowTs) });
+
+    const nextAccount = {
+      ...withActivity,
+      claimedStreakMilestones: [...claimed, milestone.days],
+      player: {
+        ...withActivity.player,
+        coins: (Number(withActivity.player?.coins) || 0) + coinsAdd,
+        enhanceStones: (Number(withActivity.player?.enhanceStones) || 0) + stonesAdd
+      }
+    };
+
+    return { ok: true, account: nextAccount };
+  }
+
+  /**
+   * 將存檔物件編碼為 Base64 密鑰字串（支援 UTF-8）
+   * @param {*} dataObj
+   * @returns {string}
+   */
+  function encodeSaveString(dataObj) {
+    try {
+      const jsonStr = JSON.stringify(dataObj);
+      const utf8Bytes = new TextEncoder().encode(jsonStr);
+      let binary = "";
+      utf8Bytes.forEach((b) => {
+        binary += String.fromCharCode(b);
+      });
+      return btoa(binary);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  /**
+   * 將 Base64 密鑰字串解碼為原始資料物件
+   * @param {string} encodedStr
+   * @returns {*|null}
+   */
+  function decodeSaveString(encodedStr) {
+    try {
+      if (typeof encodedStr !== "string" || !encodedStr.trim()) return null;
+      const binary = atob(encodedStr.trim());
+      const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+      const jsonStr = new TextDecoder().decode(bytes);
+      return JSON.parse(jsonStr);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /**
+   * 從解碼後的 Payload 擷取並正規化帳號陣列
+   * @param {*} parsed
+   * @param {Array<object>} [skillCatalog=null]
+   * @returns {Array<object>|null}
+   */
+  function extractAccountsFromPayload(parsed, skillCatalog = null) {
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return parsed.map((acc, idx) => normalizeAccount(acc, idx, skillCatalog));
+    }
+    if (parsed && typeof parsed === "object") {
+      if (Array.isArray(parsed.accounts) && parsed.accounts.length > 0) {
+        return parsed.accounts.map((acc, idx) => normalizeAccount(acc, idx, skillCatalog));
+      }
+      if (parsed.player || parsed.equipment || parsed.inventory) {
+        return [normalizeAccount(parsed, 0, skillCatalog)];
+      }
+    }
+    return null;
+  }
+
+  /**
+   * 合併匯入帳號至現有帳號清單，並自動處理 ID 碰撞
+   * @param {Array<object>} existingAccounts
+   * @param {string} currentActiveId
+   * @param {string} rawCodeOrJson
+   * @param {Array<object>} [skillCatalog=null]
+   */
+  function mergeImportedSave(existingAccounts, currentActiveId, rawCodeOrJson, skillCatalog = null) {
+    const decoded = decodeSaveString(rawCodeOrJson);
+    const importedList = extractAccountsFromPayload(decoded, skillCatalog);
+    if (!importedList || importedList.length === 0) {
+      return { ok: false, reason: "INVALID_PAYLOAD" };
+    }
+
+    const currentList = Array.isArray(existingAccounts) ? existingAccounts : [];
+    const existingIds = new Set(currentList.map((acc) => acc.id));
+
+    const mergedImported = importedList.map((acc, idx) => {
+      let nextId = acc.id;
+      if (!nextId || existingIds.has(nextId)) {
+        nextId = `acc_imp_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
+      }
+      existingIds.add(nextId);
+      return {
+        ...acc,
+        id: nextId
+      };
+    });
+
+    const accounts = [...currentList, ...mergedImported];
+    const activeId = mergedImported[0]?.id || currentActiveId || accounts[0]?.id || "";
+
+    return {
+      ok: true,
+      accounts,
+      activeId,
+      importedCount: mergedImported.length,
+      importedNames: mergedImported.map((a) => a.player?.name || "未命名").join("、")
+    };
+  }
+
+  // IndexedDB 存讀檔核心介面（保持與遊戲主程式相容的方法名稱）
+  const SaveManager = {
+    dbName: DB_NAME,
+    dbVersion: DB_VERSION,
+    storeSaves: STORE_SAVES,
+    storeMeta: STORE_META,
+    keyActiveId: KEY_ACTIVE_ID,
+    streakMilestones: DEFAULT_STREAK_MILESTONES,
+
+    initDB,
+    getLocalDateKey,
+    createInitialAccount,
+    normalizeAccount,
+    recordActivity,
+    getPlayDaysStats,
+    getCumulativeMetrics,
+    buildActivityHeatmap,
+    claimStreakMilestone,
+    encodeSaveString,
+    decodeSaveString,
+    extractAccountsFromPayload,
+    mergeImportedSave,
+
+    async hasSaveData() {
+      try {
+        const db = await initDB();
+        const tx = db.transaction([STORE_SAVES], "readonly");
+        const store = tx.objectStore(STORE_SAVES);
+        const count = await new Promise((res, rej) => {
+          const req = store.count();
+          req.onsuccess = () => res(req.result);
+          req.onerror = () => rej(req.error);
+        });
+        return count > 0;
+      } catch (err) {
+        return false;
+      }
+    },
+
+    async loadSaves(skillCatalog = null) {
+      try {
+        const db = await initDB();
+        const tx = db.transaction([STORE_SAVES, STORE_META], "readonly");
+        const savesStore = tx.objectStore(STORE_SAVES);
+        const metaStore = tx.objectStore(STORE_META);
+
+        const rawAccounts = await new Promise((res, rej) => {
+          const req = savesStore.getAll();
+          req.onsuccess = () => res(req.result || []);
+          req.onerror = () => rej(req.error);
+        });
+
+        const meta = await new Promise((res, rej) => {
+          const req = metaStore.get(KEY_ACTIVE_ID);
+          req.onsuccess = () => res(req.result);
+          req.onerror = () => rej(req.error);
+        });
+
+        const accounts = rawAccounts.map((acc, idx) => normalizeAccount(acc, idx, skillCatalog));
+        return {
+          accounts,
+          activeId: meta?.value || accounts[0]?.id || ""
+        };
+      } catch (err) {
+        return null;
+      }
+    },
+
+    async saveSaves(accounts, activeId) {
+      try {
+        const db = await initDB();
+        const tx = db.transaction([STORE_SAVES, STORE_META], "readwrite");
+        const savesStore = tx.objectStore(STORE_SAVES);
+        const metaStore = tx.objectStore(STORE_META);
+
+        savesStore.clear();
+        (Array.isArray(accounts) ? accounts : []).forEach((acc) => {
+          if (acc && acc.id) {
+            savesStore.put(acc);
+          }
+        });
+        metaStore.put({ key: KEY_ACTIVE_ID, value: activeId || "" });
+
+        await new Promise((res, rej) => {
+          tx.oncomplete = () => res(true);
+          tx.onerror = () => rej(tx.error);
+          tx.onabort = () => rej(tx.error);
+        });
+
+        return true;
+      } catch (err) {
+        return false;
+      }
+    },
+
+    async clearAllSaves() {
+      try {
+        const db = await initDB();
+        const tx = db.transaction([STORE_SAVES, STORE_META], "readwrite");
+        tx.objectStore(STORE_SAVES).clear();
+        tx.objectStore(STORE_META).clear();
+        await new Promise((res, rej) => {
+          tx.oncomplete = () => res(true);
+          tx.onerror = () => rej(tx.error);
+        });
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+  };
+
+  // 掛載至全域（window / globalThis），同時支援 CommonJS / ES Module 匯出
+  global.SaveManager = SaveManager;
+  global.WuxiaSaveUtils = {
+    getLocalDateKey,
+    createInitialAccount,
+    normalizeAccount,
+    recordActivity,
+    getPlayDaysStats,
+    getCumulativeMetrics,
+    buildActivityHeatmap,
+    claimStreakMilestone,
+    encodeSaveString,
+    decodeSaveString,
+    extractAccountsFromPayload,
+    mergeImportedSave
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = SaveManager;
+  }
+})(typeof window !== "undefined" ? window : globalThis);
