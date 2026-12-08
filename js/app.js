@@ -895,11 +895,12 @@ enhance: Number(item.enhance) || 0
 
   function WanderingFishGroup({ playerLevel }) {
     const e = import_react3.default.createElement;
-    const fishCount = playerLevel < 10 ? 1 : Math.floor(playerLevel / 10) + 1;
-    const [fishes, setFishes] = (0, import_react3.useState)([]);
+    const fishCount = Math.min(36, playerLevel < 10 ? 1 : Math.floor(playerLevel / 10) + 1);
+    const fishesRef = (0, import_react3.useRef)([]);
+    const fishNodesRef = (0, import_react3.useRef)([]);
 
     (0, import_react3.useEffect)(() => {
-      const initialFishes = Array.from({ length: fishCount }, (_, i) => {
+      fishesRef.current = Array.from({ length: fishCount }, (_, i) => {
         const angle = Math.random() * Math.PI * 2;
         const radius = Math.random() * 85;
         const speed = 0.4 + Math.random() * 0.5;
@@ -916,75 +917,86 @@ enhance: Number(item.enhance) || 0
           opacitySpeed: 0.02 + Math.random() * 0.03
         };
       });
-      setFishes(initialFishes);
     }, [fishCount]);
 
     (0, import_react3.useEffect)(() => {
       let animationFrameId;
+      let isMounted = true;
       const center = 113;
       const maxRadius = 95;
 
       const updatePosition = () => {
-        setFishes((prevFishes) =>
-          prevFishes.map((fish) => {
-let nextX = fish.x + fish.vx;
-let nextY = fish.y + fish.vy;
-let nextVx = fish.vx;
-let nextVy = fish.vy;
+        if (!isMounted) return;
+        if (!document.hidden) {
+          const list = fishesRef.current;
+          const nodes = fishNodesRef.current;
+          for (let i = 0; i < list.length; i++) {
+            const fish = list[i];
+            let nextX = fish.x + fish.vx;
+            let nextY = fish.y + fish.vy;
+            let nextVx = fish.vx;
+            let nextVy = fish.vy;
 
-if (Math.random() < 0.03) {
-  const deltaAngle = (Math.random() - 0.5) * 0.5;
-  const currentSpeed = Math.hypot(fish.vx, fish.vy);
-  const currentAngle = Math.atan2(fish.vy, fish.vx) + deltaAngle;
-  nextVx = Math.cos(currentAngle) * currentSpeed;
-  nextVy = Math.sin(currentAngle) * currentSpeed;
-}
+            if (Math.random() < 0.03) {
+              const deltaAngle = (Math.random() - 0.5) * 0.5;
+              const currentSpeed = Math.hypot(fish.vx, fish.vy);
+              const currentAngle = Math.atan2(fish.vy, fish.vx) + deltaAngle;
+              nextVx = Math.cos(currentAngle) * currentSpeed;
+              nextVy = Math.sin(currentAngle) * currentSpeed;
+            }
 
-const distFromCenter = Math.hypot(nextX - center, nextY - center);
-if (distFromCenter > maxRadius) {
-  const nx = (nextX - center) / distFromCenter;
-  const ny = (nextY - center) / distFromCenter;
-  const dot = nextVx * nx + nextVy * ny;
-  nextVx = nextVx - 2 * dot * nx;
-  nextVy = nextVy - 2 * dot * ny;
-  nextX = center + nx * maxRadius;
-  nextY = center + ny * maxRadius;
-}
+            const distFromCenter = Math.hypot(nextX - center, nextY - center);
+            if (distFromCenter > maxRadius) {
+              const nx = (nextX - center) / distFromCenter;
+              const ny = (nextY - center) / distFromCenter;
+              const dot = nextVx * nx + nextVy * ny;
+              nextVx = nextVx - 2 * dot * nx;
+              nextVy = nextVy - 2 * dot * ny;
+              nextX = center + nx * maxRadius;
+              nextY = center + ny * maxRadius;
+            }
 
-const currentAngleDeg = (Math.atan2(nextVy, nextVx) * 180) / Math.PI + 90;
-const nextPhase = fish.opacityPhase + fish.opacitySpeed;
-const nextOpacity = 0.2 + (Math.sin(nextPhase) + 1) * 0.375;
+            const currentAngleDeg = (Math.atan2(nextVy, nextVx) * 180) / Math.PI + 90;
+            const nextPhase = fish.opacityPhase + fish.opacitySpeed;
+            const nextOpacity = 0.2 + (Math.sin(nextPhase) + 1) * 0.375;
 
-return {
-  ...fish,
-  x: nextX,
-  y: nextY,
-  vx: nextVx,
-  vy: nextVy,
-  angle: currentAngleDeg,
-  opacity: nextOpacity,
-  opacityPhase: nextPhase
-};
-          })
-        );
+            fish.x = nextX;
+            fish.y = nextY;
+            fish.vx = nextVx;
+            fish.vy = nextVy;
+            fish.angle = currentAngleDeg;
+            fish.opacity = nextOpacity;
+            fish.opacityPhase = nextPhase;
+
+            const node = nodes[i];
+            if (node) {
+              node.setAttribute("transform", `translate(${nextX.toFixed(1)}, ${nextY.toFixed(1)}) rotate(${currentAngleDeg.toFixed(1)})`);
+              node.style.opacity = nextOpacity.toFixed(2);
+            }
+          }
+        }
         animationFrameId = requestAnimationFrame(updatePosition);
       };
 
       animationFrameId = requestAnimationFrame(updatePosition);
-      return () => cancelAnimationFrame(animationFrameId);
-    }, []);
+      return () => {
+        isMounted = false;
+        cancelAnimationFrame(animationFrameId);
+      };
+    }, [fishCount]);
 
     return e("div", { className: "absolute inset-0 pointer-events-none z-30 overflow-hidden rounded-full" },
       e("svg", { className: "w-full h-full", viewBox: "0 0 226 226", fill: "none" },
-        fishes.map((fish) =>
+        Array.from({ length: fishCount }, (_, idx) =>
           e("g", {
-key: fish.id,
-transform: `translate(${fish.x}, ${fish.y}) rotate(${fish.angle})`,
-style: { opacity: fish.opacity, transition: "opacity 0.1s linear" }
+            key: idx,
+            ref: (el) => { fishNodesRef.current[idx] = el; },
+            transform: "translate(113, 113)",
+            style: { opacity: 0.6 }
           },
-e("path", { d: "M 0,-3 C 2,-1 2,1 0,3 C -2,1 -2,-1 0,-3 Z", fill: "#ffffff", filter: "drop-shadow(0 0 4px rgba(255, 255, 255, 0.9))" }),
-e("path", { d: "M 0,3 L 1.5,5 L -1.5,5 Z", fill: "#ffffff", opacity: "0.85" }),
-e("circle", { cx: "0", cy: "-2", r: "0.5", fill: "#020617" })
+            e("path", { d: "M 0,-3 C 2,-1 2,1 0,3 C -2,1 -2,-1 0,-3 Z", fill: "#ffffff", filter: "drop-shadow(0 0 4px rgba(255, 255, 255, 0.9))" }),
+            e("path", { d: "M 0,3 L 1.5,5 L -1.5,5 Z", fill: "#ffffff", opacity: "0.85" }),
+            e("circle", { cx: "0", cy: "-2", r: "0.5", fill: "#020617" })
           )
         )
       )
@@ -1052,9 +1064,11 @@ e("circle", { cx: "0", cy: "-2", r: "0.5", fill: "#020617" })
     const [auditNow, setAuditNow] = (0, import_react3.useState)(Date.now());
 
     (0, import_react3.useEffect)(() => {
+      if (activeTab !== "audit" && !inBattle) return;
+      setAuditNow(Date.now());
       const t = setInterval(() => setAuditNow(Date.now()), 1000);
       return () => clearInterval(t);
-    }, []);
+    }, [activeTab, inBattle]);
 
     const resetAuditStats = () => {
       AudioManager.btnClick();
@@ -1150,6 +1164,25 @@ e("circle", { cx: "0", cy: "-2", r: "0.5", fill: "#020617" })
 
     const logContainerRef = (0, import_react3.useRef)(null);
     const dialogCloseBtnRef = (0, import_react3.useRef)(null);
+    const battleTimersRef = (0, import_react3.useRef)([]);
+
+    const scheduleBattleTimer = (fn, delay) => {
+      const id = setTimeout(() => {
+        battleTimersRef.current = battleTimersRef.current.filter((t) => t !== id);
+        fn();
+      }, delay);
+      battleTimersRef.current.push(id);
+      return id;
+    };
+
+    const clearBattleTimers = () => {
+      battleTimersRef.current.forEach((id) => clearTimeout(id));
+      battleTimersRef.current = [];
+    };
+
+    (0, import_react3.useEffect)(() => {
+      return () => clearBattleTimers();
+    }, []);
 
     (0, import_react3.useEffect)(() => {
       if (!inBattle || dpsStats.startTime === 0) return;
@@ -1425,7 +1458,18 @@ if (c.stats.comboBonus) comboChance += c.stats.comboBonus;
       return { finalAtk, finalDef, finalMaxHp, finalMaxMp, finalCrit, finalCritDmg, finalDodge, weaponDice, hitBonus, comboChance, activeElement, activeElements };
     };
 
-    const stats = calculateStats();
+    const stats = (0, import_react3.useMemo)(() => calculateStats(), [
+      player.baseAtk,
+      player.baseDef,
+      player.maxHp,
+      player.maxMp,
+      player.critChance,
+      player.critDmg,
+      player.dodgeChance,
+      equipment,
+      skills,
+      equippedCards
+    ]);
 
     const triggerSaveNotification = () => {
       setSaveNotify(true);
@@ -1647,9 +1691,11 @@ prev.watch.forEach(w => { nextCnt[w] = 0; });
 return { ...prev, startTime: Date.now(), exp: 0, coins: 0, kills: 0, equipDrops: 0, watchCnt: nextCnt };
           });
         }
+        clearBattleTimers();
         setCurrentMapIndex(idx);
         WuxiaVFX.cleanupAll();
         setInBattle(false);
+        setCurrentMonster(null);
         addLog(`成功踏入【${targetMap.name}】開始歷練修行。`, "success");
       }
     };
@@ -1674,6 +1720,7 @@ transformTo: null,
 transformHpPct: null,
 transformLogText: null
           });
+      clearBattleTimers();
       setCurrentMonster(__spreadProps(__spreadValues({}, randomMonster), { maxHp: randomMonster.hp, reqLevel: map.reqLevel }));
       setMonsterHp(randomMonster.hp);
       setInBattle(true);
@@ -1761,7 +1808,7 @@ powerMult: 0.75
 totalRoundDmg += comboRes.dmg;
 strikeCount++;
 const comboElem = isElementSwitchAndColorUnlocked ? (comboRes.triggeredElement || stats.activeElements[1] || stats.activeElement) : "none";
-setTimeout(() => {
+scheduleBattleTimer(() => {
   WuxiaVFX.playHitEffect({
     dmg: comboRes.dmg,
     element: comboElem,
@@ -1784,7 +1831,7 @@ addLog(`【雙擊】靈氣連環追擊《${currentMonster.name}》，追加 ${co
         strikeCount++;
         const mpRecover = Math.max(2, Math.floor(lightDmg / 10));
         setPlayer((p) => __spreadProps(__spreadValues({}, p), { mp: Math.min(stats.finalMaxMp, p.mp + mpRecover) }));
-        setTimeout(() => {
+        scheduleBattleTimer(() => {
           WuxiaVFX.playHitEffect({ dmg: lightDmg, element: "water", isHeavy: true, label: "共鳴光束" });
         }, 220);
         addLog(`【共鳴】天地光束降臨，對《${currentMonster.name}》造成 ${lightDmg} 點無屬性魔法轉化並回復 ${mpRecover} 內力！`, "heal");
@@ -1825,13 +1872,13 @@ dps: Math.round(nextTotal / elapsed)
         );
         setCurrentMonster(nextMonsterObj);
         setMonsterHp(nextStage.hp);
-        setTimeout(() => monsterAttack(nextStage.hp), 450);
+        scheduleBattleTimer(() => monsterAttack(nextStage.hp), 450);
         return;
       }
 
       setMonsterHp(newMonsterHp);
       if (newMonsterHp <= 0) battleWin();
-      else setTimeout(() => monsterAttack(newMonsterHp), 400);
+      else scheduleBattleTimer(() => monsterAttack(newMonsterHp), 400);
     };
 
     const monsterAttack = (currentMHp) => {
@@ -1865,7 +1912,7 @@ dps: Math.round(nextTotal / elapsed)
 
       if (equippedCards.includes("card_wood")) {
         const woodRegen = Math.floor(stats.finalMaxHp * 0.06);
-        setTimeout(() => {
+        scheduleBattleTimer(() => {
           WuxiaVFX.spawnPlayerStatusPopup({
 title: "🌿 木天靈根 · 生機回流",
 mainText: `氣血回復 +${woodRegen.toLocaleString()}`,
@@ -1986,6 +2033,7 @@ if (mat.name.toLowerCase().includes(tLow) || mat.id.toLowerCase().includes(tLow)
         };
       });
 
+      clearBattleTimers();
       setInBattle(false);
       setCurrentMonster(null);
       if (isSamsaraFinalClear) {
@@ -1996,6 +2044,7 @@ if (mat.name.toLowerCase().includes(tLow) || mat.id.toLowerCase().includes(tLow)
 
     const battleLose = () => {
       addLog(`【不幸身亡】你被《${currentMonster.name}》重創倒地，狼狽逃回安全區調息...`, "danger");
+      clearBattleTimers();
       setPlayer((p) => __spreadProps(__spreadValues({}, p), { hp: Math.floor(stats.finalMaxHp * 0.3) }));
       setInBattle(false);
       setCurrentMonster(null);
@@ -2201,6 +2250,7 @@ mp: stats.finalMaxMp
           })
         });
       });
+      clearBattleTimers();
       WuxiaVFX.cleanupAll();
       WuxiaVFX.triggerTwelveSwordsAscensionVFX(nextCount);
       setInBattle(false);
@@ -2282,6 +2332,7 @@ mp: stats.finalMaxMp
       const nextActiveId = mergedImported[0]?.id || currentAccountId;
 
       setAccounts(nextAccounts);
+      clearBattleTimers();
       setCurrentAccountId(nextActiveId);
       WuxiaVFX.cleanupAll();
       setInBattle(false);
@@ -2525,6 +2576,10 @@ return e("div", {
   key: acc.id,
   onClick: () => {
     AudioManager.btnClick();
+    clearBattleTimers();
+    WuxiaVFX.cleanupAll();
+    setInBattle(false);
+    setCurrentMonster(null);
     setCurrentAccountId(acc.id);
     SaveManager.saveSaves(accounts, acc.id);
   },
@@ -3107,7 +3162,7 @@ e(MessageSquare, { className: "w-3.5 h-3.5 text-white" }),
 e("span", { className: "hidden sm:inline" }, "Discord 頻道")
           ),
           e("button", {
-onClick: () => { AudioManager.btnClick(); AudioManager.stopBGM(); SaveManager.saveSaves(accounts, currentAccountId); WuxiaVFX.cleanupAll(); setInBattle(false); setIsGameStarted(false); },
+onClick: () => { AudioManager.btnClick(); clearBattleTimers(); AudioManager.stopBGM(); SaveManager.saveSaves(accounts, currentAccountId); WuxiaVFX.cleanupAll(); setInBattle(false); setCurrentMonster(null); setIsGameStarted(false); },
 className: "px-2.5 py-1 bg-red-950/60 hover:bg-red-900/80 border border-red-800/60 rounded-lg text-xs text-red-300 flex items-center gap-1.5 transition-all"
           },
 e(LogOut, { className: "w-3.5 h-3.5 text-red-400" }),
@@ -3116,9 +3171,11 @@ e("span", { className: "hidden sm:inline" }, "登出")
           e("button", {
 onClick: () => {
   AudioManager.btnClick();
+  clearBattleTimers();
   SaveManager.saveSaves(accounts, currentAccountId);
   WuxiaVFX.cleanupAll();
   setInBattle(false);
+  setCurrentMonster(null);
   setShowAccountModal(true);
 },
 className: "px-2.5 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg text-xs text-amber-200 flex items-center gap-1.5"
