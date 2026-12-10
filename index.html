@@ -8,7 +8,7 @@
     <!-- 1. Google Fonts Iansui 字型 -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Iansui&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Iansui&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
 
     <!-- 2. 遊戲核心與特效自訂樣式（同步 v18 原模組） -->
     <style>
@@ -571,6 +571,166 @@
         background-image: none !important;
       }
 
+
+      /* =========================================================
+         都市靈能·萬界轉職系統圖鑑 (Class Codex Overlay) 專屬樣式
+         ========================================================= */
+      @keyframes codexShimmer {
+        0% { background-position: 200% center; }
+        100% { background-position: -200% center; }
+      }
+      #class-codex-overlay {
+        background-color: rgba(7, 8, 13, 0.96);
+        background-image:
+          radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.10) 0%, transparent 45%),
+          radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.10) 0%, transparent 45%),
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        backdrop-filter: blur(10px);
+      }
+      .LR-card {
+        position: relative;
+        background: linear-gradient(145deg, rgba(24, 20, 12, 0.92), rgba(16, 13, 28, 0.95));
+        border: 1px solid rgba(251, 191, 36, 0.55);
+        box-shadow: 0 0 25px rgba(245, 158, 11, 0.18), inset 0 0 18px rgba(168, 85, 247, 0.15);
+      }
+      .LR-card::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1.5px;
+        background: linear-gradient(120deg, #fbbf24, #f43f5e, #a855f7, #06b6d4, #fbbf24);
+        background-size: 300% 300%;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        animation: codexShimmer 5s linear infinite;
+        pointer-events: none;
+      }
+      .LR-badge {
+        background: linear-gradient(90deg, #f59e0b, #ec4899, #8b5cf6, #f59e0b);
+        background-size: 200% auto;
+        animation: codexShimmer 3s linear infinite;
+      }
+      .normal-card {
+        background: linear-gradient(160deg, rgba(16, 20, 31, 0.88), rgba(10, 13, 21, 0.94));
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .normal-card:hover {
+        border-color: rgba(6, 182, 212, 0.6);
+        box-shadow: 0 8px 28px -4px rgba(6, 182, 212, 0.2), 0 0 12px rgba(168, 85, 247, 0.15);
+        transform: translateY(-4px);
+      }
+      .LR-card:hover {
+        box-shadow: 0 10px 35px -2px rgba(251, 191, 36, 0.35), 0 0 20px rgba(168, 85, 247, 0.3);
+        transform: translateY(-4px);
+      }
+      .btn-collapse-minimal {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, rgba(14, 17, 26, 0.92), rgba(21, 26, 40, 0.88));
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.2s ease, color 0.28s ease;
+      }
+      .btn-collapse-minimal::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -120%;
+        width: 80%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.22), transparent);
+        transform: skewX(-22deg);
+        transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+      .btn-collapse-minimal:hover {
+        border-color: rgba(6, 182, 212, 0.65);
+        box-shadow: 0 0 14px rgba(6, 182, 212, 0.22), inset 0 0 8px rgba(6, 182, 212, 0.08);
+        transform: translateY(-1px);
+      }
+      .btn-collapse-minimal:hover::after {
+        left: 145%;
+      }
+      .btn-collapse-minimal:active {
+        transform: scale(0.96);
+      }
+      .btn-collapse-minimal:hover .collapse-arrow-icon {
+        transform: translateY(-2px);
+      }
+      .mini-char-svg {
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+      }
+      .group:hover .mini-char-svg, .mini-char-box:hover .mini-char-svg {
+        transform: translateY(-2px) scale(1.06);
+      }
+      .male-line-glow {
+        filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.65));
+      }
+      .female-line-glow {
+        filter: drop-shadow(0 0 4px rgba(244, 114, 182, 0.65));
+      }
+      /* 懸浮轉職入口膠囊按鈕（支援滑鼠於視窗範圍內自由拖曳移動） */
+      #codex-launcher-bar {
+        position: fixed;
+        top: 14px;
+        right: 16px;
+        z-index: 9988;
+        touch-action: none;
+        user-select: none;
+      }
+      #codex-launcher-bar.is-dragging {
+        cursor: grabbing !important;
+        transition: none !important;
+      }
+      #codex-launcher-bar.is-dragging button {
+        cursor: grabbing !important;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.8), 0 0 24px rgba(251, 191, 36, 0.45);
+        border-color: rgba(251, 191, 36, 0.85);
+      }
+
+      /* 都市靈能·萬界轉職系統圖鑑可拖曳視窗化框架 */
+      #class-codex-overlay.hidden {
+        display: none !important;
+      }
+      #class-codex-overlay {
+        background-color: rgba(2, 6, 23, 0.55);
+        backdrop-filter: blur(4px);
+      }
+      #class-codex-window {
+        position: fixed;
+        top: 3vh;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(1280px, 95vw);
+        height: 92vh;
+        border-radius: 22px;
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88), 0 0 32px rgba(6, 182, 212, 0.22);
+        background-color: rgba(7, 8, 13, 0.96);
+        background-image:
+          radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.10) 0%, transparent 45%),
+          radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.10) 0%, transparent 45%),
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      #class-codex-drag-handle {
+        cursor: grab;
+        user-select: none;
+        touch-action: none;
+      }
+      #class-codex-drag-handle:active {
+        cursor: grabbing;
+      }
+
       .lingyin-typewriter-cursor {
         display: inline-block;
         width: 1.5px;
@@ -637,8 +797,21 @@
           extend: {
             fontFamily: {
               iansui: ['Iansui', 'sans-serif'],
+              sans: ['"Noto Sans TC"', 'sans-serif'],
+              cyber: ['"Orbitron"', '"Noto Sans TC"', 'sans-serif'],
+              mythic: ['"Cinzel"', '"Noto Sans TC"', 'serif'],
             },
             colors: {
+              void: '#07080d',
+              panel: '#0e111a',
+              panelLight: '#151a28',
+              gold: {
+                400: '#fbbf24',
+                500: '#f59e0b',
+                600: '#d97706',
+              },
+              skyNeon: '#06b6d4',
+              purpleNeon: '#a855f7',
               border: "hsl(var(--border))",
               input: "hsl(var(--input))",
               ring: "hsl(var(--ring))",
@@ -682,6 +855,374 @@
     <div id="mouse-cursor-glow" aria-hidden="true"></div>
 
     <div id="root"></div>
+
+    <!-- 懸浮轉職系統啟動膠囊（顯示當前命格與一鍵開啟萬界轉職面板） -->
+    <div id="codex-launcher-bar" class="flex items-center gap-2">
+      <button
+        type="button"
+        id="openClassCodexBtn"
+        onclick="openClassCodexOverlay()"
+        title="點擊開啟【都市靈能·萬界轉職面板】｜按住拖曳可在視窗範圍內自由移動位置"
+        class="group flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-slate-950/90 hover:bg-slate-900 border border-sky-400/55 hover:border-amber-400/80 shadow-[0_8px_24px_rgba(0,0,0,0.65),0_0_16px_rgba(6,182,212,0.22)] backdrop-blur-md transition-all cursor-pointer"
+      >
+        <div id="launcherJobAvatar" class="w-8 h-8 rounded-lg bg-slate-900 border border-sky-500/45 flex items-center justify-center shrink-0 overflow-hidden">
+          <span class="text-xs font-black text-sky-300">轉</span>
+        </div>
+        <div class="text-left leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-cyber px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-400/35">轉職命格</span>
+            <span id="launcherSlotBadge" class="text-[10px] font-bold text-emerald-300">主卡槽</span>
+            <span id="launcherGenderBadge" class="text-[10px] font-bold text-sky-300">♂男</span>
+          </div>
+          <div id="launcherJobTitle" class="text-xs font-bold text-amber-200 group-hover:text-white max-w-[175px] truncate mt-0.5">
+            新手✦射手↔便利店員
+          </div>
+        </div>
+        <div class="hidden sm:flex flex-col items-end pl-2 border-l border-slate-700/80">
+          <span class="text-[9px] font-cyber text-slate-400">CP 戰力</span>
+          <span id="launcherJobPower" class="text-xs font-cyber font-bold text-amber-400">1,280</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- 都市靈能·萬界轉職系統圖鑑可拖曳互動視窗覆蓋層 -->
+    <div id="class-codex-overlay" class="fixed inset-0 z-[10000] hidden text-slate-200 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+      <div id="class-codex-window">
+      <!-- 頂部系統狀態欄 (Player HUD Header — 按住空白標題區可用滑鼠在一定範圍內自由拖曳移動) -->
+      <header id="class-codex-drag-handle" title="按住此標題列可用滑鼠在可視範圍內自由拖曳移動視窗（雙擊可置中復位）" class="sticky top-0 z-30 backdrop-blur-xl bg-void/90 border-b border-slate-800/80 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          
+          <!-- 系統標題與 Logo -->
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 via-purple-500/20 to-amber-500/20 border border-sky-400/40 flex items-center justify-center shadow-inner">
+                <svg class="w-6 h-6 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-cyber tracking-widest uppercase px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">SYSTEM v4.0</span>
+                  <span class="hidden sm:inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35">✥ 可拖曳移動</span>
+                  <h1 class="text-lg sm:text-xl font-black tracking-wider bg-gradient-to-r from-white via-sky-200 to-purple-300 bg-clip-text text-transparent">
+                    都市靈能·萬界轉職面板
+                  </h1>
+                </div>
+                <p class="text-xs text-slate-400 hidden sm:block">裡世界修真覺醒 ✦ 表世界現代身分雙軌圖鑑（戰力加成即時連動紅塵內功）</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <!-- 手機版：快速檢視當前裝備職業按鈕 -->
+              <button id="mobileCurrentJobBtn" onclick="openCurrentJobModal()" class="lg:hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-amber-500/40 text-xs text-amber-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span id="mobileJobShort">未覺醒</span>
+              </button>
+              <!-- 返回主遊戲按鈕 -->
+              <button type="button" onclick="closeClassCodexOverlay()" class="lg:hidden px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-xs font-bold text-rose-200">
+                ✕ 返回修煉
+              </button>
+            </div>
+          </div>
+
+          <!-- 頂部狀態欄：全方位裝備職業卡控制中心 -->
+          <div class="flex items-center gap-2.5">
+            <div class="relative flex-1" id="hudEquipWrapper">
+              <div id="activeStatusHUD" class="group flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 px-3.5 py-2 rounded-xl bg-panelLight/95 border border-slate-700/80 hover:border-sky-400/60 transition-all shadow-md">
+                
+                <!-- 左側：職業卡資訊與位格切換 -->
+                <div onclick="openCurrentJobModal()" title="點擊查看目前裝備職業卡的詳細六維與技能" class="cursor-pointer flex items-center gap-2.5 min-w-0">
+                  <div id="hudAvatarBadge" class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-600 flex items-center justify-center text-sm font-black text-sky-300 shrink-0 shadow-inner">
+                    新
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span id="hudSlotTag" class="text-[10px] font-cyber px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">主命格卡</span>
+                      <button type="button" id="hudGenderBadgeBtn" onclick="event.stopPropagation(); toggleEquippedGender();" title="點擊快速切換男角 / 女角" class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-400/45 hover:brightness-110 transition-all cursor-pointer">♂ 男角</button>
+                      <span id="hudFullTitle" class="text-xs sm:text-sm font-bold text-white group-hover:text-sky-300 transition-colors truncate">
+                        新手✦射手↔便利店員
+                      </span>
+                      <span id="hudHiddenPill" class="hidden LR-badge text-[9px] font-cyber font-black text-void px-1.5 py-0.2 rounded-full">LR</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-[11px] text-slate-400 mt-0.5 flex-wrap">
+                      <span>階級：<strong id="hudTier" class="text-sky-400 font-medium">新手</strong></span>
+                      <span>路線：<strong id="hudPathName" class="text-purple-300 font-medium">蒼鷹狙擊·商業帝國系</strong></span>
+                      <span id="hudStatMini" class="hidden xl:inline text-[10px] font-cyber text-slate-400">武17 靈14 智19</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 中間：快速功能操作按鈕群 -->
+                <div class="flex items-center gap-1.5 pl-2 sm:border-l border-slate-700/80">
+                  <button type="button" id="hudDeckToggleBtn" onclick="toggleHudEquipDrawer()" title="展開裝備職業卡管理面板（雙卡槽切換 / 快速換卡 / 隨機覺醒 / 卸下）" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/45 text-xs font-bold text-sky-200 hover:text-white transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                    </svg>
+                    <span class="hidden sm:inline">換卡</span>
+                    <svg id="hudDrawerChevron" class="w-3 h-3 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+
+                  <button type="button" onclick="randomEquipJob()" title="命運輪盤：隨機抽取一張職業卡裝備" class="p-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 hover:text-white transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- 右側：綜合戰力顯示 -->
+                <div onclick="openCurrentJobModal()" title="點擊查看完整戰力與六維雷達圖" class="cursor-pointer flex items-center gap-2 pl-2 border-l border-slate-700/80">
+                  <div class="text-right">
+                    <div class="text-[10px] font-cyber text-slate-400 uppercase">Combat Power</div>
+                    <div id="hudPower" class="text-sm sm:text-base font-cyber font-bold text-amber-400">1,280</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 頂部狀態欄下拉擴充面板 -->
+              <div id="hudEquipDrawer" class="hidden absolute right-0 mt-2 w-[92vw] sm:w-[460px] rounded-2xl bg-panel/98 border border-sky-500/45 shadow-2xl backdrop-blur-xl p-4 z-40 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs sm:text-sm font-black text-white">裝備職業卡管理中樞</span>
+                    <span class="text-[10px] font-cyber px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">DUAL-SLOT</span>
+                  </div>
+                  <button type="button" onclick="toggleHudEquipDrawer(false)" class="text-xs text-slate-400 hover:text-white px-2 py-0.5 rounded bg-slate-800/80">✕</button>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] text-slate-400">
+                    <span>雙軌命格卡槽（點擊切換啟用卡槽）</span>
+                    <button type="button" onclick="swapEquipSlots()" class="text-sky-300 hover:text-sky-200 font-bold underline underline-offset-2">⇄ 交換主副卡槽</button>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2" id="hudSlotSelectorGrid"></div>
+                </div>
+
+                <div class="bg-void/85 border border-slate-800 rounded-xl p-3 space-y-2.5">
+                  <div class="text-[11px] font-bold text-slate-300 flex items-center justify-between">
+                    <span>快速指定裝備職業卡</span>
+                    <span class="text-[10px] text-slate-500">12系路線即時套用</span>
+                  </div>
+                  <div class="space-y-2">
+                    <select id="hudQuickPathSelect" onchange="quickEquipFromSelect()" class="w-full bg-panel border border-slate-700 focus:border-sky-400 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none"></select>
+                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                      <span class="text-[11px] text-slate-400">角色性別選擇：</span>
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" id="hudGenderMaleBtn" onclick="setEquippedGender('male')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all bg-sky-500/25 border-sky-400 text-sky-200 shadow-sm cursor-pointer">
+                          ♂ 男角
+                        </button>
+                        <button type="button" id="hudGenderFemaleBtn" onclick="setEquippedGender('female')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all bg-panel border-slate-700 text-slate-400 hover:text-pink-300 hover:border-pink-400/50 cursor-pointer">
+                          ♀ 女角
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="hudDrawerCardPreview" class="bg-void/70 border border-slate-800/90 rounded-xl p-3 space-y-2"></div>
+
+                <div class="grid grid-cols-3 gap-2 pt-1">
+                  <button type="button" onclick="locateEquippedJobInView()" class="px-2.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-xs font-bold text-purple-200 transition-all">
+                    🎯 圖鑑定位
+                  </button>
+                  <button type="button" onclick="randomEquipJob()" class="px-2.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-xs font-bold text-amber-200 transition-all">
+                    🎲 隨機覺醒
+                  </button>
+                  <button type="button" onclick="unequipCurrentJob()" class="px-2.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/40 text-xs font-bold text-rose-300 transition-all">
+                    🚫 卸下職業
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 桌面版：返回修煉主畫面按鈕 -->
+            <button type="button" onclick="closeClassCodexOverlay()" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-xs font-bold text-rose-200 hover:text-white transition-all shrink-0 cursor-pointer">
+              <span>✕ 返回紅塵內功</span>
+            </button>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- 主控制與篩選列 -->
+      <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+        
+        <!-- 工具列：檢視模式切換 + 搜尋欄 -->
+        <section class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-panel/80 p-3.5 rounded-2xl border border-slate-800/90 backdrop-blur-md">
+          
+          <!-- 檢視模式切換 -->
+          <div class="flex flex-wrap items-center bg-void p-1 rounded-xl border border-slate-800 self-start gap-1">
+            <button id="btnViewTier" onclick="setViewMode('tier')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-md">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              階級圖鑑檢視
+            </button>
+            <button id="btnViewTree" onclick="setViewMode('tree')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+              </svg>
+              12系進階樹總覽
+            </button>
+            <button id="btnViewUnawakened" onclick="setViewMode('unawakened')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636a9 9 0 11-12.728 0M12 3v9" />
+              </svg>
+              無覺醒者
+            </button>
+          </div>
+
+          <!-- 迷你角色線稿性別顯示切換 -->
+          <div class="flex items-center bg-void p-1 rounded-xl border border-slate-800 gap-1 shrink-0">
+            <button id="btnGenderBoth" onclick="setMiniGenderMode('both')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-gradient-to-r from-sky-500/30 to-pink-500/30 border border-sky-400/50 text-white shadow-sm" title="同時顯示藍色線稿男角與粉紅線稿女角">
+              <span class="text-sky-400">♂</span><span class="text-pink-400">♀</span> 雙角色線稿
+            </button>
+            <button id="btnGenderMale" onclick="setMiniGenderMode('male')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-sky-300" title="僅顯示藍色線條構圖男角色">
+              <span class="text-sky-400">♂</span> 男·藍線
+            </button>
+            <button id="btnGenderFemale" onclick="setMiniGenderMode('female')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-pink-300" title="僅顯示粉紅色線條構圖女角色">
+              <span class="text-pink-400">♀</span> 女·粉紅線
+            </button>
+          </div>
+
+          <!-- 搜尋與快速過濾 -->
+          <div class="flex flex-1 max-w-md items-center gap-2">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input 
+                type="text" 
+                id="searchInput" 
+                oninput="handleSearch(this.value)"
+                placeholder="搜尋奇幻稱號或現代職業（如：料理、道士、AI、隱）..." 
+                class="w-full pl-10 pr-9 py-2 bg-void border border-slate-700/80 focus:border-sky-400 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition-colors"
+              />
+              <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
+                ✕
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 階級分頁 Tabs -->
+        <section id="tierTabsContainer" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></section>
+
+        <!-- 統計與提示資訊列 -->
+        <section id="infoBannerWrapper" class="space-y-2">
+          <div id="infoBannerBox" class="bg-panel/80 border border-slate-700/80 rounded-2xl px-4 py-3 backdrop-blur-md transition-all duration-300 shadow-md">
+            <div class="flex items-center justify-between gap-3">
+              <div id="infoBannerContent" class="flex-1 flex flex-wrap items-center justify-between gap-2.5 text-xs text-slate-300">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                  <div id="viewStatusText">顯示：<span class="text-sky-300 font-bold">新手</span> 階級共 12 條轉職路線</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-slate-400">
+                  <button type="button" id="activeTierSyncBtn" onclick="openSyncedTierItemModal()" title="點擊打開【階級圖鑑檢視】同步項目的詳細六維與技能面板" class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/25 border border-amber-500/35 hover:border-amber-400 text-amber-300 font-bold transition-all shadow-sm hover:scale-[1.02]">
+                    <span class="text-[10px] px-1 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">圖鑑</span>
+                    <span id="activeTierSyncText">LR 隱藏命格 (01號系列)</span>
+                    <span class="text-[10px] opacity-80 ml-0.5">↗</span>
+                  </button>
+                  <button type="button" id="activeTreeSyncBtn" onclick="openSyncedTreeItemModal()" title="點擊打開【12系進階樹總覽】同步項目的詳細六維與技能面板" class="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-purple-500/10 hover:bg-purple-500/25 border border-purple-500/35 hover:border-purple-400 text-purple-200 font-bold transition-all shadow-sm hover:scale-[1.02]">
+                    <span class="text-[10px] px-1 py-0.2 rounded bg-purple-500/25 text-purple-200 border border-purple-400/30">進階樹</span>
+                    <span id="activeTreeSyncText">新手✦隱藏職業↔觀察者ALLinONE</span>
+                    <span class="text-[10px] opacity-80 ml-0.5">↗</span>
+                  </button>
+                  <span class="hidden xl:inline text-slate-500 ml-1">滑鼠懸停或點擊卡片同步預覽</span>
+                </div>
+              </div>
+
+              <button
+                id="collapseInfoBannerBtn"
+                type="button"
+                onclick="toggleInfoBanner(true)"
+                aria-expanded="true"
+                title="收起統計資訊列與主內容網格"
+                class="btn-collapse-minimal group shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-300 hover:text-sky-200 cursor-pointer shadow-sm"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400/70 group-hover:bg-sky-300 group-hover:shadow-[0_0_6px_#22d3ee] transition-all"></span>
+                <span class="tracking-wide">收起資訊</span>
+                <svg class="collapse-arrow-icon w-3.5 h-3.5 text-sky-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="infoBannerCollapsedBox" class="hidden items-center justify-between gap-3 bg-panelLight/85 border border-sky-500/35 rounded-xl px-3.5 py-2 backdrop-blur-md shadow-sm transition-all duration-300">
+            <div class="flex flex-wrap items-center gap-2.5 text-xs">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-300 font-cyber text-[11px]">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                INFO BAR
+              </span>
+              <span id="collapsedSummaryText" class="text-slate-300 font-medium">
+                目前檢視：新手階級（12 項）
+              </span>
+              <button type="button" id="collapsedTierSyncBtn" onclick="openSyncedTierItemModal()" title="點擊打開【階級圖鑑檢視】同步項目的詳細六維與技能面板" class="cursor-pointer inline-flex items-center gap-1 text-[11px] text-amber-300/95 bg-amber-500/10 hover:bg-amber-500/25 border border-amber-500/35 hover:border-amber-400 px-2.5 py-0.5 rounded-md font-bold transition-all shadow-sm hover:scale-[1.02]">
+                <span class="text-[10px] text-sky-300">[圖鑑]</span>
+                <span id="collapsedTierSyncText">★ LR 隱藏命格 (01號系列)</span>
+                <span>↗</span>
+              </button>
+              <button type="button" id="collapsedTreeSyncBtn" onclick="openSyncedTreeItemModal()" title="點擊打開【12系進階樹總覽】同步項目的詳細六維與技能面板" class="cursor-pointer inline-flex items-center gap-1 text-[11px] text-purple-200 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/35 hover:border-purple-400 px-2.5 py-0.5 rounded-md font-bold transition-all shadow-sm hover:scale-[1.02]">
+                <span class="text-[10px] text-purple-300">[進階樹]</span>
+                <span id="collapsedTreeSyncText">✦ 新手✦隱藏職業↔觀察者ALLinONE</span>
+                <span>↗</span>
+              </button>
+              <span class="text-[11px] text-slate-400">（主內容網格已同步收起）</span>
+            </div>
+
+            <button
+              id="expandInfoBannerBtn"
+              type="button"
+              onclick="toggleInfoBanner(false)"
+              aria-expanded="false"
+              title="展開統計資訊列與主內容網格"
+              class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-xs font-bold text-sky-300 hover:text-white transition-all cursor-pointer"
+            >
+              <span>展開資訊與列表</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- 主內容顯示區 -->
+        <section id="contentGrid" class="min-h-[420px] transition-all duration-300"></section>
+
+      </div>
+
+      <!-- 頁尾 -->
+      <footer class="border-t border-slate-800/70 bg-void/90 py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <div>道家重地都市靈能管理局 · 萬界職業序列檔案庫 (5階 × 12系 = 60種雙重命格)</div>
+          <div>裡世界奇幻覺醒 ↔ 表世界都市生存</div>
+        </div>
+      </footer>
+      </div>
+    </div>
+
+    <!-- 互動細節面板 (Modal) -->
+    <div id="detailModal" class="fixed inset-0 z-[10010] hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md transition-opacity">
+      <div id="modalCard" class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-panel border border-slate-700 shadow-2xl p-5 sm:p-7 space-y-6">
+        <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-rose-500/20 hover:text-rose-400 border border-slate-700 flex items-center justify-center text-slate-300 transition-colors z-10">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <!-- Toast 通知提示框 -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-[10020] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+      <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/95 border border-sky-400/60 shadow-xl text-sm text-white">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span>
+        <span id="toastMessage">已切換當前職業</span>
+      </div>
+    </div>
+
 
     <!-- 原生 JavaScript 滑鼠跟隨金黃光圈控制器（rAF + CoalescedEvents 高速移動同步） -->
     <script>
@@ -784,14 +1325,3085 @@
     </script>
 
     <!-- 5. 依賴順序載入 ./js/*.js 模組 -->
+    <script src="./js/save-manager.js"></script>
     <script src="./js/drops-configuration.js"></script>
-    <script src="./js/game-data.js"></script>
     <script src="./js/12-npc-quests.js"></script>
-    <script src="./js/audio-manager.js"></script>
     <script src="./js/wuxia-vfx.js"></script>
     <script src="./js/combat-core.js"></script>
-    <script src="./js/save-manager.js"></script>
     <script src="./js/drops-canvas.js"></script>
+    <!-- 6. 都市靈能·萬界轉職系統圖鑑核心模組（整合自 職業面板-v無帳號版.html） -->
+    <script>
+
+
+    // =========================================================================
+    // IndexedDB (SaveManager) 存檔同步與跨分頁即時同步（統一委派 save-manager.js 處理）
+    // =========================================================================
+    const syncChannel = typeof BroadcastChannel !== "undefined"
+      ? new BroadcastChannel((window.SaveManager && SaveManager.syncChannelName) || "wuxia_progress_sync")
+      : null;
+
+    let isApplyingExternalSave = false;
+
+    async function loadCodexFromSave() {
+      if (!window.SaveManager || typeof SaveManager.loadActiveClassCodex !== "function") return;
+      try {
+        const res = await SaveManager.loadActiveClassCodex();
+        if (!res || !res.classCodex) return;
+
+        const codex = res.classCodex;
+        isApplyingExternalSave = true;
+        equippedSlots = Array.isArray(codex.equippedSlots)
+          ? codex.equippedSlots.map(slot => (slot ? { ...slot } : null))
+          : [null, null];
+        activeSlotIndex = codex.activeSlotIndex === 1 ? 1 : 0;
+        equippedGender = codex.equippedGender === "female" ? "female" : "male";
+        activeJob = equippedSlots[activeSlotIndex] ?? null;
+
+        updateHUD();
+        renderMainContent();
+        if (modalJob && !document.getElementById("detailModal")?.classList.contains("hidden")) {
+          openJobModal(modalJob.pathId, modalJob.tier);
+        }
+      } catch (err) {
+        console.warn("[ClassCodex] 讀取 IndexedDB 存檔失敗:", err);
+      } finally {
+        isApplyingExternalSave = false;
+      }
+    }
+
+    async function persistClassCodexState() {
+      if (isApplyingExternalSave) return;
+      if (!window.SaveManager || typeof SaveManager.syncClassCodexToActiveAccount !== "function") return;
+      try {
+        // 若 IndexedDB 尚未建立任何帳號存檔，先建立初始帳號確保轉職狀態可持久化寫入
+        if (typeof SaveManager.hasSaveData === "function") {
+          const exists = await SaveManager.hasSaveData();
+          if (!exists && typeof SaveManager.createInitialAccount === "function" && typeof SaveManager.saveSaves === "function") {
+            const initAcc = SaveManager.createInitialAccount();
+            await SaveManager.saveSaves([initAcc], initAcc.id, { broadcast: false });
+          }
+        }
+
+        await SaveManager.syncClassCodexToActiveAccount({
+          equippedSlots,
+          activeSlotIndex,
+          activeJob,
+          equippedGender
+        });
+      } catch (err) {
+        console.warn("[ClassCodex] 寫入 IndexedDB 存檔失敗:", err);
+      }
+    }
+
+    if (syncChannel) {
+      syncChannel.onmessage = (event) => {
+        const type = event.data && event.data.type;
+        if (type === "CODEX_UPDATED" || type === "SAVE_UPDATED" || type === "SAVE_CLEARED") {
+          loadCodexFromSave();
+        }
+      };
+    }
+  
+
+    /**
+     * 完整資料結構：5個階級 × 12條路線
+     * 嚴格保留使用者指定之所有職業名稱與雙向箭頭格式
+     */
+    const TIER_INFO = [
+      { id: 0, key: 'novice', label: '新手', en: 'TIER 0 · NOVICE', color: 'slate', powerBase: 1200 },
+      { id: 1, key: 'tier1',  label: '一階', en: 'TIER I · AWAKENED', color: 'sky', powerBase: 4800 },
+      { id: 2, key: 'tier2',  label: '2階',  en: 'TIER II · TRANSCEND', color: 'blue', powerBase: 18500 },
+      { id: 3, key: 'tier3',  label: '3階',  en: 'TIER III · SOVEREIGN', color: 'purple', powerBase: 64000 },
+      { id: 4, key: 'tier4',  label: '4階',  en: 'TIER IV · MYTHIC', color: 'amber', powerBase: 250000 }
+    ];
+
+    // 12 條完整晉升路線定義
+    const PATH_LINES = [
+      {
+        pathId: 1,
+        seriesName: '太初隱秘·全知觀察系',
+        isHidden: true,
+        baseStats: [85, 95, 98, 90, 88, 100], // 武力, 靈能, 智謀, 技藝, 影響力, 氣運
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦隱藏職業↔觀察者ALLinONE',
+            fantasy: '隱藏職業',
+            modern: '觀察者ALLinONE',
+            desc: '遊走於都市人群邊緣的異常存在，看似平凡卻能洞察萬物因果線，同時兼容全系基礎法則。',
+            skills: [
+              { name: '全知之瞳·初啟', type: '被動/洞察', detail: '看破目標表裡雙重身分與弱點破綻，獲得全系基礎適性。' },
+              { name: '萬象歸一', type: '主動/全能', detail: '短時間內模擬任意其他11系新手職業的核心能力。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦隱藏職業↔觀物者',
+            fantasy: '隱藏職業',
+            modern: '觀物者',
+            desc: '透過凝視都市器物殘留的記憶，追溯事件真相與靈氣脈絡，在表世界往往是神祕鑑定顧問。',
+            skills: [
+              { name: '器靈回溯', type: '主動/探知', detail: '觸碰物品即可讀取過去72小時內發生的所有靈異與現實軌跡。' },
+              { name: '因果剝離', type: '被動/抗性', detail: '免疫低階詛咒與精神干擾，隱匿自身存在感。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦隱藏職業↔觀道者',
+            fantasy: '隱藏職業',
+            modern: '觀道者',
+            desc: '從鋼筋水泥與車水馬龍中悟出天地大道，一言一行皆暗合規則，悄然撥動都市氣運走向。',
+            skills: [
+              { name: '都市法眼', type: '領域/控制', detail: '將方圓數公里內的監視器與靈脈納入神識，無死角掌控戰局。' },
+              { name: '借勢化勁', type: '反擊/奧義', detail: '引導敵方攻勢偏轉至現實環境中，化解致命一擊。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦隱藏職業↔微觀者',
+            fantasy: '隱藏職業',
+            modern: '微觀者',
+            desc: '意識深入量子與靈子層面，既能窺見基本粒子的震動，亦能重組物質結構與能量迴路。',
+            skills: [
+              { name: '量子視界', type: '被動/極致', detail: '時間流速在眼中減緩十倍，精準預判一切物理與術法軌跡。' },
+              { name: '微觀重構', type: '主動/創生', detail: '分解並重組周邊物質與靈力結構，無中生有構築防禦或兵器。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦隱藏職業↔秘法者',
+            fantasy: '隱藏職業',
+            modern: '秘法者',
+            desc: '超脫表裡兩界限制的終極隱秘支配者，執掌世界底層源代碼與古老禁忌秘法，名字本身即是傳說。',
+            skills: [
+              { name: '萬法歸宗·秘典', type: '終極/全能', detail: '自由調動12系4階權柄，改寫局部區域的物理與修真法則。' },
+              { name: '因果抹除', type: '禁忌/奧義', detail: '從世界線中暫時抹去指定目標的存在痕跡。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 2,
+        seriesName: '蒼鷹狙擊·商業帝國系',
+        isHidden: false,
+        baseStats: [78, 65, 85, 82, 95, 76],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦射手↔便利店員',
+            fantasy: '射手',
+            modern: '便利店員',
+            desc: '深夜霓虹燈下的全能守夜人，掃碼槍精準無誤，補貨投擲百發百中，對貨架與巷弄瞭若指掌。',
+            skills: [
+              { name: '極速掃碼連射', type: '主動/遠程', detail: '以驚人手速連續投擲暗器，精準命中目標弱點。' },
+              { name: '大夜班鷹眼', type: '被動/偵察', detail: '夜間視力大幅提升，能迅速察覺異常顧客與潛伏危機。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦影子射手↔便利商店店長',
+            fantasy: '影子射手',
+            modern: '便利商店店長',
+            desc: '掌控整間門市資源與情報網的幕後指揮官，暗影箭矢隱匿於貨架陰影之中，守護街區安寧。',
+            skills: [
+              { name: '暗影貨架穿梭', type: '身法/隱匿', detail: '在都市建築陰影間瞬移，消除腳步聲與氣息。' },
+              { name: '庫存精算狙擊', type: '主動/爆發', detail: '計算風速與障礙物折射，射出必中的暗影貫穿箭。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦神射手↔區經理',
+            fantasy: '神射手',
+            modern: '區經理',
+            desc: '巡視數十家分店的區域統帥，箭無虛發且擅長多線調度，目光所及皆為射程之內。',
+            skills: [
+              { name: '跨區連鎖箭雨', type: '範圍/壓制', detail: '鎖定多名目標同時發動覆蓋式靈能射擊。' },
+              { name: '區域情報網', type: '被動/輔助', detail: '透過旗下門市網絡即時掌握整座城市的動態與資源流向。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦獵戶射手↔總公司幹部',
+            fantasy: '獵戶射手',
+            modern: '總公司幹部',
+            desc: '坐鎮摩天大樓高層的戰略級獵手，以商業版圖為獵場，鎖定跨國級異獸與敵對勢力首腦。',
+            skills: [
+              { name: '獵戶星矢', type: '單體/必殺', detail: '凝聚星辰靈力化作超視距光箭，跨越數十公里精準狙殺。' },
+              { name: '資本獵殺令', type: '策略/削弱', detail: '封鎖目標的資金與物資補給線，使其陷入全方位孤立。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦獵王↔集團主腦',
+            fantasy: '獵王',
+            modern: '集團主腦',
+            desc: '執掌龐大跨國商業帝國的幕後王者，萬物皆為獵物，念動之間調動全球資源與毀滅級箭陣。',
+            skills: [
+              { name: '萬界狩獵場', type: '領域/終極', detail: '展開覆蓋整座都市的狩獵結界，結界內所有箭矢附帶因果必中屬性。' },
+              { name: '帝國霸權', type: '被動/統御', detail: '財富與聲望直接轉化為護體靈罡與攻擊倍率。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 3,
+        seriesName: '烈焰刀鋒·極致料理系',
+        isHidden: false,
+        baseStats: [96, 70, 60, 95, 75, 74],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦戰士↔炒飯快手',
+            fantasy: '戰士',
+            modern: '炒飯快手',
+            desc: '在熊熊爐火前千錘百鍊的鐵腕戰士，顛鍋之力重若千鈞，大火快炒間蘊含純粹剛猛的近戰爆發。',
+            skills: [
+              { name: '烈火顛鍋斬', type: '主動/近戰', detail: '揮舞重型鐵器捲起烈焰氣浪，擊飛前方敵人並附加灼燒。' },
+              { name: '黃金粒粒分明', type: '被動/強化', detail: '每一次連續攻擊都會疊加攻速與暴擊率，節奏越快威力越強。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦狂戰士↔熱炒廚師',
+            fantasy: '狂戰士',
+            modern: '熱炒廚師',
+            desc: '油煙與烈火中越戰越勇的狂暴戰神，雙手快刀如電，爐火越旺戰意越狂，能以料理激發隊友潛能。',
+            skills: [
+              { name: '爆炒狂怒', type: '狀態/爆發', detail: '燃燒氣血大幅提升力量與揮刀速度，免疫疼痛與畏懼。' },
+              { name: '百味猛火刀', type: '連擊/近戰', detail: '一秒內斬出十二道附帶高溫火勁的刀氣。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦二刀流武士↔日本料理師傅',
+            fantasy: '二刀流武士',
+            modern: '日本料理師傅',
+            desc: '將武士道融入極致刀工的職人，一手柳刃、一手出刃，冰火雙生，斬擊精準至毫米級別。',
+            skills: [
+              { name: '極寒刺身·一閃', type: '單體/瞬殺', detail: '極致冷靜的拔刀術，瞬間切斷敵人靈力流動與護甲。' },
+              { name: '雙刃奧義·陰陽割', type: '主動/連斬', detail: '雙刀交錯斬出冰火雙重劍氣，造成巨額撕裂傷害。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦炙燒刀聖↔無國界料理師',
+            fantasy: '炙燒刀聖',
+            modern: '無國界料理師',
+            desc: '融合全球武學與烹飪精髓的刀道宗師，火焰與刀鋒化為藝術，連虛空中的靈氣都能炙烤煉化。',
+            skills: [
+              { name: '真炎炙燒領域', type: '領域/燃燒', detail: '刀鋒所過之處燃起淨化蒼炎，焚盡一切邪祟與護盾。' },
+              { name: '萬國盛宴', type: '輔助/全隊', detail: '烹製靈膳使全隊全屬性暴漲並瞬間恢復體力與靈力。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦刀神↔解',
+            fantasy: '刀神',
+            modern: '解',
+            desc: '庖丁解牛之境的終極昇華，世間萬物在其眼中皆有「理」與「隙」，一刀落下，萬法皆「解」。',
+            skills: [
+              { name: '庖丁解道·無雙', type: '終極/必殺', detail: '無視任何防禦與不死之身，直接從概念層面「拆解」目標結構。' },
+              { name: '無刀勝有刀', type: '被動/神境', detail: '指尖氣勁即可化為開天闢地的神鋒，返璞歸真。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 4,
+        seriesName: '天籟共鳴·星光演藝系',
+        isHidden: false,
+        baseStats: [55, 86, 78, 92, 98, 88],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦吟遊詩人↔街頭藝人',
+            fantasy: '吟遊詩人',
+            modern: '街頭藝人',
+            desc: '抱著吉他在廣場歌唱的追夢者，歌聲中蘊含微弱卻溫暖的靈魂共鳴，能撫平路人疲憊並驅散陰霾。',
+            skills: [
+              { name: '街角小夜曲', type: '光環/增益', detail: '彈奏旋律提升周圍友軍士氣與靈力回復速度。' },
+              { name: '破音音波', type: '主動/干擾', detail: '釋放高頻聲波震暈近身偷襲的敵人。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦宅經濟↔直播主',
+            fantasy: '宅經濟',
+            modern: '直播主',
+            desc: '透過網路訊號將魅力與精神力傳遞至千家萬戶，粉絲的打賞與關注化作實質的信仰護盾與能量。',
+            skills: [
+              { name: '信仰斗內護盾', type: '防禦/特殊', detail: '觀眾熱度越高，護盾值與技能威力越強。' },
+              { name: '精神彈幕風暴', type: '遠程/群攻', detail: '具現化萬千發光彈幕轟擊目標，造成精神震盪。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦樂師↔音樂歌手',
+            fantasy: '樂師',
+            modern: '音樂歌手',
+            desc: '登上萬人體育館的實力派唱將，音律已臻化境，一曲可令風雲變色，掌控戰場節奏與情緒。',
+            skills: [
+              { name: '靈魂共鳴曲', type: '控制/魅惑', detail: '使敵方陷入短暫失神或內鬨，瓦解敵陣。' },
+              { name: '激昂戰歌', type: '強化/全隊', detail: '大幅強化友軍攻擊力與移動速度，解除負面狀態。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦大樂師↔成名歌手',
+            fantasy: '大樂師',
+            modern: '成名歌手',
+            desc: '巡迴全球的頂級音樂家，歌聲跨越語言與種族界限，以無形音刃與宏大樂章主宰天地靈氣。',
+            skills: [
+              { name: '天籟交響·鎮魂', type: '範圍/淨化', detail: '奏響神聖樂章，對魔物與邪修造成毀滅性聲波打擊。' },
+              { name: '星光加護', type: '被動/氣運', detail: '自帶強大主角光環，大幅降低致命傷害命中率。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦大地樂師↔國際巨星',
+            fantasy: '大地樂師',
+            modern: '國際巨星',
+            desc: '全球數十億人仰望的傳奇偶像，其意志與大地脈動共鳴，一聲清唱便是天地敕令，萬靈臣服。',
+            skills: [
+              { name: '蓋亞共鳴·萬人合唱', type: '終極/領域', detail: '匯聚全球粉絲願力與大地靈脈，釋放毀天滅地的音波神罰。' },
+              { name: '永恆星輝', type: '被動/不朽', detail: '只要世上仍有人傳唱其作品，便能從精神維度重塑肉身。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 5,
+        seriesName: '不動金剛·鐵血特戰系',
+        isHidden: false,
+        baseStats: [94, 62, 70, 80, 78, 72],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦坦克↔健身教練',
+            fantasy: '坦克',
+            modern: '健身教練',
+            desc: '將每一塊肌肉打磨至極限的鋼鐵之軀，擅長保護學員並承受正面衝擊，喊出「再做一組」時防禦翻倍。',
+            skills: [
+              { name: '核心肌群硬化', type: '防禦/減傷', detail: '繃緊全身肌肉，減免50%物理衝擊傷害。' },
+              { name: '蛋白粉爆發', type: '嘲諷/增益', detail: '吸引周圍敵人仇恨並小幅恢復生命值。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦坦克專家↔隨身保鏢',
+            fantasy: '坦克專家',
+            modern: '隨身保鏢',
+            desc: '西裝下隱藏著無數傷疤與防彈靈甲的職業護衛，永遠擋在雇主身前，反應速度超越子彈。',
+            skills: [
+              { name: '絕對守護姿態', type: '保護/反傷', detail: '替指定隊友承擔所有傷害，並將部分傷害反彈給攻擊者。' },
+              { name: '近身擒拿鎖', type: '控制/單體', detail: '瞬間制伏突進的刺客，使其無法施法與移動。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦坦克大師↔防爆警員',
+            fantasy: '坦克大師',
+            modern: '防爆警員',
+            desc: '手持重型靈能防爆盾的都市壁壘，面對大型異獸暴動與高爆術法依然巋然不動。',
+            skills: [
+              { name: '不動如山盾陣', type: '防禦/團隊', detail: '展開半透明靈力巨盾，抵擋前方一切遠程轟炸與衝鋒。' },
+              { name: '震盪盾擊', type: '眩暈/破甲', detail: '以重盾猛擊地面，震飛並眩暈範圍內所有敵軍。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦王者坦克↔特戰',
+            fantasy: '王者坦克',
+            modern: '特戰',
+            desc: '國家機密級特種作戰王牌，兼具頂級戰術素養與金剛不壞之身，單兵即可鎮守一座戰略要塞。',
+            skills: [
+              { name: '戰術霸體', type: '狀態/免疫', detail: '免疫所有控制效果，防禦力與抗性提升200%。' },
+              { name: '英勇衝鋒', type: '突進/擊飛', detail: '化作人形裝甲車撞碎敵方陣型，強制鎖定敵方核心火力。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦帝術坦克↔特戰王',
+            fantasy: '帝術坦克',
+            modern: '特戰王',
+            desc: '統領無數特戰精銳的傳奇軍神，身披帝王級神聖重鎧，一人成軍，萬法不侵，乃人類文明最後的防線。',
+            skills: [
+              { name: '不滅帝皇壁壘', type: '終極/無敵', detail: '為全體友軍施加絕對防禦結界，結界存在期間隊友不會陣亡。' },
+              { name: '大地反震', type: '範圍/反擊', detail: '將承受的所有傷害轉化為毀滅性地震波反饋給周遭敵人。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 6,
+        seriesName: '生命源泉·尖端生技系',
+        isHidden: false,
+        baseStats: [48, 92, 90, 94, 82, 80],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦補師↔養生達人',
+            fantasy: '補師',
+            modern: '養生達人',
+            desc: '精通枸杞保溫杯與經絡穴道的都市養生家，能以草本藥膳與溫和靈氣調理傷勢。（原序列：新手✦新手✦補師↔養生達人）',
+            skills: [
+              { name: '溫潤藥膳湯', type: '治療/持續', detail: '緩慢恢復目標生命值與體力，解除疲勞與輕微中毒。' },
+              { name: '經絡推拿', type: '輔助/淨化', detail: '疏通隊友氣血循環，縮短技能冷卻時間。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦治癒補師↔營養師',
+            fantasy: '治癒補師',
+            modern: '營養師',
+            desc: '精準掌控人體微量元素與靈力配比的專家，能針對不同體質調配出瞬間癒合傷口的生命精華。',
+            skills: [
+              { name: '精準營養補給', type: '治療/單體', detail: '瞬間治癒重傷並補充消耗的靈力，提升目標生命上限。' },
+              { name: '代謝加速', type: '增益/淨化', detail: '快速排出體內毒素與負面詛咒。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦生技補師↔研究專家',
+            fantasy: '生技補師',
+            modern: '研究專家',
+            desc: '將現代基因工程與修真丹藥結合的科學家，在無菌實驗室中培育出能令斷肢重生的奇蹟細胞。',
+            skills: [
+              { name: '細胞再生血清', type: '治療/爆發', detail: '注入高濃度生機藥劑，數秒內修復嚴重的器官與靈脈損傷。' },
+              { name: '基因強化劑', type: '增益/全能', detail: '短時間激發目標細胞潛能，全屬性大幅上升。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦奈米補師↔研發者',
+            fantasy: '奈米補師',
+            modern: '研發者',
+            desc: '釋放數以億計的微米級醫療靈子機器人，在無形中修復戰場上每一位盟友的肉身與神魂。',
+            skills: [
+              { name: '奈米蜂群治癒', type: '範圍/群療', detail: '釋放醫療微粒覆蓋全場，持續為所有友軍恢復生命並提供護盾。' },
+              { name: '凋亡程式', type: '攻擊/削弱', detail: '操控奈米微粒侵蝕敵方護甲與生機，造成持續真實傷害。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦元素補師↔高維',
+            fantasy: '元素補師',
+            modern: '高維',
+            desc: '超越三維肉體限制的生命掌控者，直接從高維本源汲取五大元素生機，令死者復生、萬物回春。',
+            skills: [
+              { name: '高維生命重塑', type: '終極/復活', detail: '將陣亡隊友的靈魂從時間長河拉回，滿狀態重塑肉身。' },
+              { name: '自然元素潮汐', type: '領域/生機', detail: '開啟永恆生命領域，領域內友軍近乎不死且靈力無限。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 7,
+        seriesName: '星象秘儀·靈性啟蒙系',
+        isHidden: false,
+        baseStats: [52, 95, 92, 86, 84, 94],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦卜卦↔玄通學子',
+            fantasy: '卜卦',
+            modern: '玄通學子',
+            desc: '研讀易經與塔羅的神秘學大學生，隨身攜帶銅錢與卡牌，總能在關鍵時刻算出趨吉避凶的方位。',
+            skills: [
+              { name: '六爻問吉凶', type: '占卜/增益', detail: '隨機抽取卦象，為全隊帶來暴擊、閃避或防禦加成。' },
+              { name: '趨吉避凶', type: '被動/氣運', detail: '遭遇致命危機時自動觸發一次閃避並指明生路。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦卡牌師↔玄通子',
+            fantasy: '卡牌師',
+            modern: '玄通子',
+            desc: '將卦象封印於特製靈卡中的年輕玄學家，彈指間飛牌如刃，既能召喚幻影亦可逆轉運勢。',
+            skills: [
+              { name: '命運洗牌', type: '主動/多變', detail: '抽出三張秘法卡牌，依組合釋放火焰、冰凍或治癒效果。' },
+              { name: '封靈卡陣', type: '控制/封印', detail: '投出卡牌禁錮目標行動，封鎖其下一招技能。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦卡牌師↔啟蒙者',
+            fantasy: '卡牌師',
+            modern: '啟蒙者',
+            desc: '開啟眾人靈性覺醒的導師，手中牌組蘊含心靈法則，能喚醒凡人潛藏的靈能並擊碎敵人心防。',
+            skills: [
+              { name: '心靈啟迪', type: '輔助/覺醒', detail: '解除友軍所有控制與混亂，使其下一擊必定暴擊。' },
+              { name: '塔羅大阿爾克那', type: '召喚/奧義', detail: '具現化「戰車」、「審判」等大牌幻象轟擊戰場。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦水晶高導↔啟靈者',
+            fantasy: '水晶高導',
+            modern: '啟靈者',
+            desc: '駕馭高頻水晶能量場的靈性宗師，精神力如純淨光柱直通天際，能淨化整座城市的負面磁場。',
+            skills: [
+              { name: '高頻水晶共振', type: '範圍/淨化', detail: '釋放七彩靈光波動，淨化邪氣並對暗影系敵人造成雙倍傷害。' },
+              { name: '靈性維度提升', type: '光環/全能', detail: '提升團隊靈能上限與感知範圍，洞察隱形單位。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦陣法師↔大能',
+            fantasy: '陣法師',
+            modern: '大能',
+            desc: '以山川地脈與都市高樓為陣眼的絕世大能，舉手投足布下周天星斗大陣，困殺神魔於無形。',
+            skills: [
+              { name: '周天星斗大陣', type: '終極/領域', detail: '引動星辰之力封鎖整片空間，陣內敵人全屬性大幅衰減並承受星隕轟擊。' },
+              { name: '乾坤挪移', type: '空間/傳送', detail: '瞬間將敵我雙方傳送至指定座標，徹底掌控戰場幾何。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 8,
+        seriesName: '太上符箓·丹鼎咒術系',
+        isHidden: false,
+        baseStats: [58, 94, 86, 95, 78, 82],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦咒師↔符篆門徒',
+            fantasy: '咒師',
+            modern: '符篆門徒',
+            desc: '隱居於老城區道觀的年輕弟子，每日研磨硃砂繪製黃符，一張「急急如律令」便能鎮住作祟小鬼。',
+            skills: [
+              { name: '鎮邪火符', type: '主動/法術', detail: '擲出硃砂符紙化作火球術，對邪祟造成額外傷害。' },
+              { name: '金光護身符', type: '防禦/護盾', detail: '貼身激發微弱金光，抵擋一次物理或法術攻擊。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦咒術師↔符篆門人',
+            fantasy: '咒術師',
+            modern: '符篆門人',
+            desc: '已得宗門真傳的正式符師，能夠凌空畫符，將五雷、疾行、定身等咒術信手拈來。',
+            skills: [
+              { name: '凌空五雷符', type: '主動/雷法', detail: '虛空畫符引落掌心雷，麻痺並重創目標。' },
+              { name: '神行甲馬符', type: '增益/速度', detail: '大幅提升自身與隊友的移動與施法速度。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦大咒術師↔符篆天師',
+            fantasy: '大咒術師',
+            modern: '符篆天師',
+            desc: '執掌天師法印的符道宗師，萬符齊發遮天蔽日，連都市高樓上的霓虹都能化作符文陣列。',
+            skills: [
+              { name: '萬符歸一·天雷劫', type: '範圍/爆發', detail: '撒出數百張天師雷符形成雷池，轟滅範圍內所有妖邪。' },
+              { name: '言出法隨·敕令', type: '控制/沉默', detail: '以天師法印震懾敵魂，使其在數秒內無法動用任何靈能。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦開竅術師↔丹道師',
+            fantasy: '開竅術師',
+            modern: '丹道師',
+            desc: '打通周身百竅並精通九轉金丹之術的大師，一爐靈丹可助凡人脫胎換骨，體內靈力如江海奔騰。',
+            skills: [
+              { name: '九轉還魂丹', type: '輔助/奇蹟', detail: '服下或投擲丹藥，瞬間回滿狀態並突破臨時境界上限。' },
+              { name: '三昧真火煉', type: '主動/持續', detail: '祭出丹火焚燒敵人，將敵方護盾煉化為自身靈力。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦通竅術師↔丹道大師',
+            fantasy: '通竅術師',
+            modern: '丹道大師',
+            desc: '全身三百六十五大穴皆與天地靈竅相通，自身便是一座無上仙爐，舉手投足皆是無上丹道與神咒。',
+            skills: [
+              { name: '天地為爐·萬物化丹', type: '終極/煉化', detail: '展開丹鼎結界，將結界內一切敵對能量煉化為純淨靈晶。' },
+              { name: '不朽仙丹體', type: '被動/神聖', detail: '萬毒不侵、百邪不沾，生命力與靈力恢復速度提升十倍。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 9,
+        seriesName: '紫霄雷法·護國道統系',
+        isHidden: false,
+        baseStats: [72, 96, 84, 88, 86, 85],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦道士↔法師',
+            fantasy: '道士',
+            modern: '法師',
+            desc: '穿梭於都市喪葬與祈福法事的年輕法師，手持桃木劍與三清鈴，雖初入道途卻已能感應陰陽兩界。',
+            skills: [
+              { name: '三清鈴音', type: '淨化/干擾', detail: '搖動法鈴驅散怨靈與幻術，震懾低階魔物。' },
+              { name: '桃木劍訣', type: '近戰/法術', detail: '注入微弱陽氣揮劍斬擊，對陰暗屬性敵人造成暴擊。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦氣血道士↔高功法師',
+            fantasy: '氣血道士',
+            modern: '高功法師',
+            desc: '主持大型祈禳科儀的高功法師，氣血旺盛如烘爐，踏罡步斗間引動天地正氣鎮壓四方。',
+            skills: [
+              { name: '七星步罡', type: '身法/法陣', detail: '腳踏北斗七星方位，每踏一步便提升法術威力與閃避。' },
+              { name: '陽剛氣血掌', type: '近戰/爆發', detail: '將純陽氣血灌注掌心，一掌震碎邪修護體魔氣。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦神通道士↔施法高功',
+            fantasy: '神通道士',
+            modern: '施法高功',
+            desc: '修出本命神通的得道高人，呼風喚雨、撒豆成兵，在都市危機中屢次化身無名英雄力挽狂瀾。',
+            skills: [
+              { name: '呼風喚雨', type: '環境/控制', detail: '改變戰場天象，降下狂風暴雨削弱敵軍視野與火系術法。' },
+              { name: '撒豆成兵', type: '召喚/輔助', detail: '召喚數名金甲道兵協助作戰與分擔傷害。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦大神通道士↔護國高功',
+            fantasy: '大神通道士',
+            modern: '護國高功',
+            desc: '守護國運龍脈的鎮國級大修士，身負國運加持，紫霄神雷所向披靡，震懾一切域外邪神。',
+            skills: [
+              { name: '紫霄神雷咒', type: '範圍/毀滅', detail: '引九天神雷轟擊大地，對邪惡陣營造成毀滅性打擊。' },
+              { name: '國運龍脈護體', type: '防禦/不屈', detail: '背靠大地龍脈，防禦力與法力上限獲得巨幅增幅。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦逍遙道士↔洞天隱士',
+            fantasy: '逍遙道士',
+            modern: '洞天隱士',
+            desc: '開闢隨身洞天福地的逍遙陸地神仙，不問世俗紛爭卻凌駕於紅塵之上，一念之間山河易位。',
+            skills: [
+              { name: '掌中洞天', type: '終極/空間', detail: '將敵人吸入自成一界的洞天福地中，完全主宰其中生殺大權。' },
+              { name: '逍遙御風行', type: '被動/神遊', detail: '無視物理阻隔與空間限制，隨時化虹遁走或降臨。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 10,
+        seriesName: '武道真身·道功無極系',
+        isHidden: false,
+        baseStats: [98, 90, 75, 92, 80, 84],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦練氣士↔道功傳人',
+            fantasy: '練氣士',
+            modern: '道功傳人',
+            desc: '清晨在公園吐納導引的傳統武學傳人，體內已修出一縷先天真氣，拳腳剛柔並濟。',
+            skills: [
+              { name: '先天吐納術', type: '恢復/增益', detail: '調整呼吸快速恢復體力與真氣，提升基礎拳腳威力。' },
+              { name: '寸勁崩拳', type: '近戰/破防', detail: '零距離爆發真氣震傷敵人內腑，無視部分外甲防禦。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦真武大師↔道功真傳',
+            fantasy: '真武大師',
+            modern: '道功真傳',
+            desc: '盡得古武精髓的實戰宗師，真氣外放化為護體罡氣，以柔克剛，徒手可接白刃與子彈。',
+            skills: [
+              { name: '太極借力打力', type: '反擊/防禦', detail: '化解敵方近戰攻擊並以雙倍力道反震回去。' },
+              { name: '真武破空拳', type: '中程/氣勁', detail: '揮拳打出凝實的真氣拳印，隔空擊飛敵人。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦天人師↔道功真人',
+            fantasy: '天人師',
+            modern: '道功真人',
+            desc: '達成天人合一境界的現代真人，一呼一吸皆與自然同頻，肉身無垢，舉手投足蘊含天地之威。',
+            skills: [
+              { name: '天人合一境', type: '狀態/全能', detail: '大幅提升閃避、感知與技能冷卻速度，完美預判敵招。' },
+              { name: '無極真氣波', type: '範圍/衝擊', detail: '釋放圓形真氣衝擊波，震散周圍所有法術與敵兵。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦虛空修士↔道功天尊',
+            fantasy: '虛空修士',
+            modern: '道功天尊',
+            desc: '肉身橫渡虛空、拳碎星辰的無上天尊，武道與仙道完美融合，一拳轟出便能撕裂空間裂縫。',
+            skills: [
+              { name: '碎空霸王拳', type: '單體/極致', detail: '凝聚虛空之力於一拳，造成毀滅性空間坍塌傷害。' },
+              { name: '虛空行者', type: '身法/瞬移', detail: '自由穿梭於現實與虛空夾縫之間，規避一切鎖定攻擊。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦真身修士↔道功神尊',
+            fantasy: '真身修士',
+            modern: '道功神尊',
+            desc: '凝練不滅法相真身的武道神尊，萬劫不磨、滴血重生，一念法相頂天立地，鎮壓萬古諸天。',
+            skills: [
+              { name: '萬丈道功法相', type: '終極/變身', detail: '顯化頂天立地的神尊法相，所有攻擊變為毀天滅地的範圍神罰。' },
+              { name: '不滅真身', type: '被動/神境', detail: '物理與法術抗性達到極致，免疫即死效果。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 11,
+        seriesName: '賽博造物·智械神網系',
+        isHidden: false,
+        baseStats: [68, 82, 98, 96, 90, 78],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦碼農↔程序員',
+            fantasy: '碼農',
+            modern: '程序員',
+            desc: '深夜敲擊機械鍵盤的都市極客，意外發現世界底層竟由數據與靈能代碼交織而成，能用指令修正現實漏洞。',
+            skills: [
+              { name: 'Bug 偵測掃描', type: '偵察/削弱', detail: '解析目標行動邏輯，標記出其防禦漏洞並提升全隊暴擊率。' },
+              { name: '鍵盤連擊·超頻', type: '主動/輸出', detail: '高速輸入靈能指令，發射密集的數據光束攻擊。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦科技碼農↔機械師',
+            fantasy: '科技碼農',
+            modern: '機械師',
+            desc: '將代碼寫入實體機械的極客工匠，能現場組裝自動砲台與無人機，將賽博科技與修真陣法完美結合。',
+            skills: [
+              { name: '部署靈能砲台', type: '召喚/火力', detail: '快速架設自動追蹤砲台，持續對敵軍傾瀉靈能彈幕。' },
+              { name: '系統防火牆', type: '防禦/護盾', detail: '展開六角形數據護盾，有效吸收遠程能量傷害。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦AI碼農↔資深開發',
+            fantasy: 'AI碼農',
+            modern: '資深開發',
+            desc: '訓練出具備自主靈智的人工智慧架構師，以海量算力推演戰局，一人背後便是百萬神經網路支援。',
+            skills: [
+              { name: '神經網路推演', type: '輔助/預判', detail: 'AI實時計算敵方未來3秒的所有可能行動，大幅提升團隊閃避。' },
+              { name: '病毒指令注入', type: '控制/混亂', detail: '駭入敵方裝備或靈脈迴路，使其技能失控反噬自身。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦AI代碼英雄↔智能戰機師',
+            fantasy: 'AI代碼英雄',
+            modern: '智能戰機師',
+            desc: '駕馭AI超維變形戰機的都市守護神，人機合一突破音障，以軌道雷射與量子演算法橫掃戰場。',
+            skills: [
+              { name: '超維戰機空襲', type: '範圍/轟炸', detail: '召喚智能戰機編隊進行地毯式量子雷射轟炸。' },
+              { name: '極速超頻裝甲', type: '狀態/機動', detail: '獲得飛行能力與超高機動性，在槍林彈雨中穿梭自如。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦AI代碼領主↔智網',
+            fantasy: 'AI代碼領主',
+            modern: '智網',
+            desc: '意識與全球網路及道家重地數據庫完全融合的賽博神明，無處不在、無所不知，萬千機械與數據皆為其化身。',
+            skills: [
+              { name: '天網降臨·數據格式化', type: '終極/抹除', detail: '接管戰場所有電子與靈能信號，對指定區域執行「格式化」毀滅打擊。' },
+              { name: '雲端意識備份', type: '被動/永生', detail: '只要全球尚有一台終端運行，便能瞬間下載意識並重塑賽博神軀。' }
+            ]
+          }
+        ]
+      },
+      {
+        pathId: 12,
+        seriesName: '文曲星輝·言靈創世系',
+        isHidden: false,
+        baseStats: [50, 94, 96, 90, 96, 86],
+        jobs: [
+          {
+            tier: 0,
+            exactString: '新手✦部落客↔網路作家',
+            fantasy: '部落客',
+            modern: '網路作家',
+            desc: '日更萬字的網文寫手，筆下故事竟能引發讀者的共鳴願力，將文字中的奇思妙想化為微弱幻象。',
+            skills: [
+              { name: '靈感爆發·日更', type: '恢復/增益', detail: '快速回復精神力並提升全隊技能釋放頻率。' },
+              { name: '文字具現·墨彈', type: '遠程/法術', detail: '將構思的文字化作實體墨箭射向敵人。' }
+            ]
+          },
+          {
+            tier: 1,
+            exactString: '一階✦賢者↔名作家',
+            fantasy: '賢者',
+            modern: '名作家',
+            desc: '作品廣受推崇的知名作家，文氣浩然，筆鋒所至皆成言靈，能以文字書寫規則限制敵人行動。',
+            skills: [
+              { name: '言靈·禁止通行', type: '控制/地形', detail: '在地面書寫金色大字，形成不可逾越的文氣屏障。' },
+              { name: '浩然文氣護體', type: '防禦/抗性', detail: '免疫精神魅惑與恐懼，並反彈部分法術傷害。' }
+            ]
+          },
+          {
+            tier: 2,
+            exactString: '2階✦賢者↔暢銷作者',
+            fantasy: '賢者',
+            modern: '暢銷作者',
+            desc: '作品暢銷百萬冊的文壇巨擘，億萬讀者的情感與想像化為無窮筆力，可召喚書中英雄降臨助戰。',
+            skills: [
+              { name: '書中自有黃金屋', type: '召喚/輔助', detail: '從典籍中召喚歷史名將或奇幻生物幻影投入戰鬥。' },
+              { name: '劇情改寫', type: '特殊/逆轉', detail: '強制修正一次不利的戰局判定，將暴擊傷害轉化為治療。' }
+            ]
+          },
+          {
+            tier: 3,
+            exactString: '3階✦大賢者↔跨國作家',
+            fantasy: '大賢者',
+            modern: '跨國作家',
+            desc: '作品被翻譯成數十種語言的國際大賢者，思想跨越國界與文化，一筆一劃皆能引動天地文曲星力。',
+            skills: [
+              { name: '文曲星隕', type: '範圍/法術', detail: '引動天外文曲星輝化作萬千金色文字墜落，鎮壓一切邪祟。' },
+              { name: '精神共鳴領域', type: '光環/智謀', detail: '大幅提升全隊法術穿透與異常狀態命中率。' }
+            ]
+          },
+          {
+            tier: 4,
+            exactString: '4階✦先知↔國際創作家',
+            fantasy: '先知',
+            modern: '國際創作家',
+            desc: '以筆為劍、以夢造界的終極先知，其創作即是預言，所寫下的每一行文字都將成為宇宙不可逆轉的真實歷史。',
+            skills: [
+              { name: '創世史詩·終章', type: '終極/現實改寫', detail: '書寫敵人的「終章」結局，強制剝奪目標所有增益並造成概念級毀滅傷害。' },
+              { name: '全知預言書', type: '被動/洞察', detail: '提前洞悉未來戰局走向，使全隊獲得先手必勝優勢。' }
+            ]
+          }
+        ]
+      }
+    ];
+
+
+    // =========================================================================
+    // 60種不同階級職業迷你角色線條構圖引擎 (男生：藍色線條 / 女生：粉紅色線條)
+    // =========================================================================
+    let miniGenderMode = 'both'; // 'both' | 'male' | 'female'
+
+    function setMiniGenderMode(mode) {
+      miniGenderMode = mode;
+      const btnBoth = document.getElementById('btnGenderBoth');
+      const btnMale = document.getElementById('btnGenderMale');
+      const btnFemale = document.getElementById('btnGenderFemale');
+      const baseClass = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white';
+
+      if (btnBoth) btnBoth.className = baseClass;
+      if (btnMale) btnMale.className = baseClass;
+      if (btnFemale) btnFemale.className = baseClass;
+
+      if (mode === 'both' && btnBoth) {
+        btnBoth.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-gradient-to-r from-sky-500/30 to-pink-500/30 border border-sky-400/50 text-white shadow-sm';
+      } else if (mode === 'male' && btnMale) {
+        btnMale.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-sky-500/25 border border-sky-400 text-sky-200 shadow-sm';
+      } else if (mode === 'female' && btnFemale) {
+        btnFemale.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-pink-500/25 border border-pink-400 text-pink-200 shadow-sm';
+      }
+
+      renderMainContent();
+      if (modalJob) {
+        openJobModal(modalJob.pathId, modalJob.tier);
+      }
+    }
+
+    /**
+     * 針對 12 系 × 5 階 = 60 種職業，各自生成專屬特徵造型、頭飾/髮型、服飾層次、武器/都市道具、階級光環與背景法陣
+     * @param {number} pathId 1~12
+     * @param {number} tier 0~4
+     * @param {'male'|'female'} gender
+     * @param {number} size px
+     */
+    function generateMiniCharacterSVG(pathId, tier, gender, size = 68) {
+      const isMale = gender === 'male';
+      const stroke = isMale ? '#38bdf8' : '#f472b6';       // 男生藍色線條、女生粉紅色線條
+      const subStroke = isMale ? '#7dd3fc' : '#f9a8d4';    // 細部高光線條
+      const fillTint = isMale ? 'rgba(56,189,248,0.10)' : 'rgba(244,114,182,0.10)';
+      const glowClass = isMale ? 'male-line-glow' : 'female-line-glow';
+      const sw = 1.65; // 精緻線稿筆觸粗細
+
+      // 1. 階級光環 / 背景氣場 (隨 tier 0 -> 4 逐階進化，60種各有不同階級幾何表現)
+      let auraSVG = '';
+      if (tier === 0) {
+        // 新手：簡約虛線基座與微光星點
+        auraSVG = `
+          <ellipse cx="40" cy="73" rx="18" ry="3.5" fill="none" stroke="${subStroke}" stroke-width="1" stroke-dasharray="2 2" opacity="0.6"/>
+          <circle cx="18" cy="22" r="1.2" fill="${stroke}" opacity="0.7"/>
+        `;
+      } else if (tier === 1) {
+        // 一階：單環覺醒法陣 + 能量氣流
+        auraSVG = `
+          <ellipse cx="40" cy="73" rx="22" ry="4" fill="none" stroke="${stroke}" stroke-width="1.2" opacity="0.75"/>
+          <path d="M16 58 Q12 44 18 32" fill="none" stroke="${subStroke}" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+          <path d="M64 58 Q68 44 62 32" fill="none" stroke="${subStroke}" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+        `;
+      } else if (tier === 2) {
+        // 2階：雙重幾何符文環 + 肩部靈能羽翼
+        auraSVG = `
+          <circle cx="40" cy="42" r="27" fill="none" stroke="${stroke}" stroke-width="1" stroke-dasharray="4 3" opacity="0.55"/>
+          <ellipse cx="40" cy="73" rx="25" ry="4.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.3"/>
+          <path d="M22 36 L12 28 L18 42" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+          <path d="M58 36 L68 28 L62 42" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+        `;
+      } else if (tier === 3) {
+        // 3階：六芒星/背輪光環 + 懸浮靈晶
+        auraSVG = `
+          <circle cx="40" cy="36" r="24" fill="none" stroke="${stroke}" stroke-width="1.3" opacity="0.7"/>
+          <polygon points="40,10 62,48 18,48" fill="none" stroke="${subStroke}" stroke-width="0.9" opacity="0.5"/>
+          <polygon points="15,24 18,29 15,34 12,29" fill="${fillTint}" stroke="${stroke}" stroke-width="1.1"/>
+          <polygon points="65,24 68,29 65,34 62,29" fill="${fillTint}" stroke="${stroke}" stroke-width="1.1"/>
+          <ellipse cx="40" cy="73" rx="28" ry="4.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+        `;
+      } else {
+        // 4階：神話級日輪冠冕 + 雙層神聖結界 + 飄帶神環
+        auraSVG = `
+          <circle cx="40" cy="34" r="28" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+          <circle cx="40" cy="34" r="32" fill="none" stroke="${subStroke}" stroke-width="1" stroke-dasharray="3 2"/>
+          <path d="M12 20 L18 25 M68 20 L62 25 M40 2 L40 8 M24 7 L27 12 M56 7 L53 12" stroke="${stroke}" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M14 52 C6 40, 10 22, 24 18" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+          <path d="M66 52 C74 40, 70 22, 56 18" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+          <ellipse cx="40" cy="73" rx="31" ry="5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+        `;
+      }
+
+      // 2. Q版迷你人物基礎骨架 (男生：俐落短髮/俊朗眉眼/褲裝；女生：雙馬尾或長髮/靈動大眼/裙裝或修身服)
+      const headY = 27;
+      const hairSVG = isMale
+        ? `
+          <!-- 男生藍色線稿俐落短髮與劉海 -->
+          <path d="M28 26 C27 16, 34 12, 40 12 C46 12, 53 16, 52 26 L50 22 L45 25 L40 20 L35 25 L30 22 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <path d="M33 13 L31 9 M40 12 L41 8 M47 13 L49 10" stroke="${stroke}" stroke-width="1.3" stroke-linecap="round"/>
+        `
+        : `
+          <!-- 女生粉紅線稿飄逸長髮/雙馬尾與劉海 -->
+          <path d="M27 25 C22 30, 20 40, 23 47 C25 43, 27 37, 29 33" fill="${fillTint}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>
+          <path d="M53 25 C58 30, 60 40, 57 47 C55 43, 53 37, 51 33" fill="${fillTint}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>
+          <path d="M28 26 C28 15, 34 12, 40 12 C46 12, 52 15, 52 26 C48 22, 44 21, 40 23 C36 21, 32 22, 28 26 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        `;
+
+      const faceSVG = isMale
+        ? `
+          <circle cx="40" cy="${headY}" r="11" fill="#090d16" stroke="${stroke}" stroke-width="${sw}"/>
+          <!-- 男生英氣眉眼 -->
+          <path d="M33 25 L37 26 M47 25 L43 26" stroke="${stroke}" stroke-width="1.3" stroke-linecap="round"/>
+          <circle cx="35.5" cy="28" r="1.3" fill="${stroke}"/>
+          <circle cx="44.5" cy="28" r="1.3" fill="${stroke}"/>
+          <path d="M38 32.5 Q40 34 42 32.5" fill="none" stroke="${stroke}" stroke-width="1.2" stroke-linecap="round"/>
+        `
+        : `
+          <circle cx="40" cy="${headY}" r="11" fill="#090d16" stroke="${stroke}" stroke-width="${sw}"/>
+          <!-- 女生靈動睫毛眼與微笑 -->
+          <ellipse cx="35.5" cy="28" rx="1.5" ry="1.8" fill="${stroke}"/>
+          <ellipse cx="44.5" cy="28" rx="1.5" ry="1.8" fill="${stroke}"/>
+          <path d="M33 26.5 L34.5 27 M47 26.5 L45.5 27" stroke="${stroke}" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M38.5 32.5 Q40 34.2 41.5 32.5" fill="none" stroke="${stroke}" stroke-width="1.2" stroke-linecap="round"/>
+        `;
+
+      const bodySVG = isMale
+        ? `
+          <!-- 男生Q版身軀與褲裝 -->
+          <path d="M33 39 L47 39 L49 54 L31 54 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <path d="M34 54 L34 68 L38 68 L39 58 L41 58 L42 68 L46 68 L46 54" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+        `
+        : `
+          <!-- 女生Q版修身上衣與百褶短裙 -->
+          <path d="M34 39 L46 39 L47 48 L33 48 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <path d="M33 48 L47 48 L50 56 L30 56 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>
+          <path d="M36 56 L36 68 M44 56 L44 68" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"/>
+        `;
+
+      // 3. 12系 × 5階 = 60種專屬職業武器、服飾細節與都市道具構圖
+      let propSVG = '';
+      switch (pathId) {
+        case 1: // 01 太初隱秘·全知觀察系 (觀察者ALLinONE -> 觀物者 -> 觀道者 -> 微觀者 -> 秘法者)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 觀察者ALLinONE：全知單片眼鏡 + 懸浮數據魔方 -->
+              <circle cx="44.5" cy="28" r="3.2" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+              <rect x="55" y="34" width="9" height="9" transform="rotate(15 59 38)" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <circle cx="59.5" cy="38.5" r="1.5" fill="${stroke}"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 觀物者：靈能鑑定放大鏡 + 記憶殘影 -->
+              <circle cx="58" cy="38" r="6" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <line x1="53" y1="43" x2="48" y2="50" stroke="${stroke}" stroke-width="2" stroke-linecap="round"/>
+              <path d="M56 38 Q58 35 60 38 Q58 41 56 38 Z" fill="none" stroke="${subStroke}" stroke-width="1.1"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 觀道者：陰陽太極羅盤 + 因果絲線 -->
+              <circle cx="58" cy="40" r="7.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <path d="M58 32.5 A3.75 3.75 0 0 1 58 40 A3.75 3.75 0 0 0 58 47.5" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+              <path d="M22 42 L31 44 M49 44 L51 42" stroke="${subStroke}" stroke-width="1" stroke-dasharray="2 2"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 微觀者：量子原子軌道環 + 粒子重構光球 -->
+              <ellipse cx="58" cy="39" rx="9" ry="3.5" transform="rotate(30 58 39)" fill="none" stroke="${stroke}" stroke-width="1.3"/>
+              <ellipse cx="58" cy="39" rx="9" ry="3.5" transform="rotate(-30 58 39)" fill="none" stroke="${subStroke}" stroke-width="1.3"/>
+              <circle cx="58" cy="39" r="2.2" fill="${stroke}"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 秘法者：頭頂全知真眼 + 創世秘典法書 -->
+              <path d="M33 7 Q40 2 47 7 Q40 12 33 7 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <circle cx="40" cy="7" r="1.6" fill="${stroke}"/>
+              <path d="M52 36 L60 33 L60 46 L52 49 Z M60 33 L68 36 L68 49 L60 46 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+            `;
+          }
+          break;
+
+        case 2: // 02 蒼鷹狙擊·商業帝國系 (便利店員 -> 便利商店店長 -> 區經理 -> 獵戶射手 -> 獵王)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 便利店員：店員遮陽帽 + 掃碼光束槍 -->
+              <path d="M30 17 L51 17 L55 19 L29 19 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <path d="M49 44 L58 42 L57 47 L52 47 L51 51 L48 51 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <line x1="59" y1="44" x2="68" y2="44" stroke="${subStroke}" stroke-width="1.3" stroke-dasharray="2 1"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 影子射手↔店長：連帽暗影斗篷 + 暗影短弓 -->
+              <path d="M27 24 Q40 11 53 24" fill="none" stroke="${stroke}" stroke-width="1.6"/>
+              <path d="M53 26 Q64 40 53 54" fill="none" stroke="${stroke}" stroke-width="1.8"/>
+              <line x1="53" y1="26" x2="53" y2="54" stroke="${subStroke}" stroke-width="1"/>
+              <line x1="47" y1="40" x2="65" y2="40" stroke="${stroke}" stroke-width="1.4"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 神射手↔區經理：靈能長弓 + 三重追魂箭 -->
+              <path d="M54 20 Q67 40 54 60" fill="none" stroke="${stroke}" stroke-width="2"/>
+              <line x1="54" y1="20" x2="54" y2="60" stroke="${subStroke}" stroke-width="1"/>
+              <line x1="46" y1="36" x2="68" y2="33" stroke="${stroke}" stroke-width="1.3"/>
+              <line x1="46" y1="40" x2="70" y2="40" stroke="${stroke}" stroke-width="1.5"/>
+              <line x1="46" y1="44" x2="68" y2="47" stroke="${stroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 獵戶射手↔總公司幹部：獵戶星軌狙擊巨弓 -->
+              <path d="M52 16 L62 28 L62 52 L52 64" fill="none" stroke="${stroke}" stroke-width="2"/>
+              <line x1="52" y1="16" x2="52" y2="64" stroke="${subStroke}" stroke-width="1.1"/>
+              <line x1="44" y1="40" x2="72" y2="40" stroke="${stroke}" stroke-width="1.8"/>
+              <polygon points="72,40 67,37 67,43" fill="${stroke}"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 獵王↔集團主腦：王冠 + 帝國神罰天弓 -->
+              <path d="M32 13 L35 8 L40 12 L45 8 L48 13 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <path d="M51 14 C68 26, 68 54, 51 66" fill="none" stroke="${stroke}" stroke-width="2.2"/>
+              <line x1="43" y1="40" x2="74" y2="40" stroke="${stroke}" stroke-width="2"/>
+              <circle cx="64" cy="40" r="4" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+            `;
+          }
+          break;
+
+        case 3: // 03 烈焰刀鋒·極致料理系 (炒飯快手 -> 熱炒廚師 -> 二刀流武士 -> 炙燒刀聖 -> 刀神)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 炒飯快手：廚師頭巾 + 鐵鍋顛火 -->
+              <path d="M29 19 L51 19" stroke="${stroke}" stroke-width="2"/>
+              <path d="M47 46 L55 46 C55 51, 65 51, 65 46 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <path d="M58 43 Q60 38 62 43" fill="none" stroke="${subStroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 狂戰士↔熱炒廚師：狂炎重型中華菜刀 -->
+              <path d="M50 48 L56 42" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="54" y="29" width="10" height="14" rx="1.5" transform="rotate(-25 58 36)" fill="${fillTint}" stroke="${stroke}" stroke-width="1.7"/>
+              <path d="M63 27 Q68 23 66 32" fill="none" stroke="${subStroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 二刀流武士↔日本料理師傅：雙太刀(柳刃+出刃) -->
+              <path d="M30 48 L16 24" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M50 48 L64 24" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="25" y1="43" x2="31" y2="40" stroke="${subStroke}" stroke-width="1.6"/>
+              <line x1="49" y1="40" x2="55" y2="43" stroke="${subStroke}" stroke-width="1.6"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 炙燒刀聖：纏繞蒼炎的修長聖刀 -->
+              <path d="M49 52 L67 16" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M54 42 Q64 38 60 30 Q69 27 65 19" fill="none" stroke="${subStroke}" stroke-width="1.4"/>
+              <line x1="47" y1="47" x2="54" y2="51" stroke="${stroke}" stroke-width="2"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 刀神↔解：無雙神鋒 + 空間斬裂紋 -->
+              <path d="M48 56 L70 12" stroke="${stroke}" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M22 18 L68 58" stroke="${subStroke}" stroke-width="1.3" stroke-dasharray="4 2"/>
+              <circle cx="51" cy="50" r="3.5" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+            `;
+          }
+          break;
+
+        case 4: // 04 天籟共鳴·星光演藝系 (街頭藝人 -> 直播主 -> 音樂歌手 -> 大樂師 -> 大地樂師)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 街頭藝人：木吉他 + 音符 -->
+              <ellipse cx="56" cy="48" rx="5.5" ry="7" transform="rotate(-25 56 48)" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <line x1="53" y1="42" x2="47" y2="30" stroke="${stroke}" stroke-width="1.8"/>
+              <path d="M64 30 L64 24 L68 23 L68 29" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 宅經濟↔直播主：貓耳耳機 + 環形補光燈手機 -->
+              <path d="M30 16 L33 11 L36 15 M44 15 L47 11 L50 16" fill="none" stroke="${stroke}" stroke-width="1.4"/>
+              <circle cx="60" cy="39" r="6.5" fill="none" stroke="${stroke}" stroke-width="1.6"/>
+              <rect x="58" y="36" width="4" height="6" fill="${fillTint}" stroke="${subStroke}" stroke-width="1"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 樂師↔音樂歌手：立式星光麥克風 + 音波環 -->
+              <line x1="58" y1="68" x2="58" y2="36" stroke="${stroke}" stroke-width="1.6"/>
+              <circle cx="58" cy="33" r="3" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <path d="M64 29 Q68 33 64 37" fill="none" stroke="${subStroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 大樂師↔成名歌手：黃金豎琴 + 華麗音律光帶 -->
+              <path d="M52 52 L52 28 Q64 28 62 42 Q60 50 52 52 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <line x1="55" y1="31" x2="55" y2="50" stroke="${subStroke}" stroke-width="1"/>
+              <line x1="58" y1="32" x2="58" y2="48" stroke="${subStroke}" stroke-width="1"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 大地樂師↔國際巨星：星耀皇冠 + 蓋亞天籟光翼 -->
+              <path d="M33 13 L36 8 L40 12 L44 8 L47 13 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <path d="M26 38 Q12 26 16 44 Q22 48 29 44" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <path d="M54 38 Q68 26 64 44 Q58 48 51 44" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+            `;
+          }
+          break;
+
+        case 5: // 05 不動金剛·鐵血特戰系 (健身教練 -> 隨身保鏢 -> 防爆警員 -> 王者坦克 -> 帝術坦克)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 健身教練：雙手啞鈴 -->
+              <line x1="50" y1="44" x2="64" y2="44" stroke="${stroke}" stroke-width="1.8"/>
+              <rect x="48" y="40" width="3" height="8" rx="1" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <rect x="63" y="40" width="3" height="8" rx="1" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 坦克專家↔隨身保鏢：墨鏡 + 臂掛防彈靈盾 -->
+              <rect x="33" y="26.5" width="5.5" height="2.8" fill="${stroke}"/>
+              <rect x="41.5" y="26.5" width="5.5" height="2.8" fill="${stroke}"/>
+              <rect x="52" y="34" width="9" height="18" rx="2" fill="${fillTint}" stroke="${stroke}" stroke-width="1.7"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 坦克大師↔防爆警員：重型靈能防爆塔盾 -->
+              <path d="M51 28 L65 28 L65 54 Q58 60 51 54 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.8"/>
+              <rect x="54" y="33" width="8" height="4" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 王者坦克↔特戰：厚重肩甲 + 雙持重裝壁壘盾 -->
+              <path d="M27 38 L33 36 L33 43 Z M53 38 L47 36 L47 43 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <polygon points="52,26 66,30 64,54 58,60 52,54" fill="${fillTint}" stroke="${stroke}" stroke-width="1.8"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 帝術坦克↔特戰王：帝王重鎧肩翼 + 神聖十字巨盾 -->
+              <polygon points="50,22 68,26 66,56 59,64 50,56" fill="${fillTint}" stroke="${stroke}" stroke-width="2"/>
+              <line x1="59" y1="29" x2="59" y2="55" stroke="${subStroke}" stroke-width="1.5"/>
+              <line x1="53" y1="39" x2="65" y2="39" stroke="${subStroke}" stroke-width="1.5"/>
+            `;
+          }
+          break;
+
+        case 6: // 06 生命源泉·尖端生技系 (養生達人 -> 營養師 -> 生技補師 -> 奈米補師 -> 元素補師)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 養生達人：枸杞保溫杯 + 草本靈葉 -->
+              <rect x="53" y="40" width="7" height="12" rx="1.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <path d="M56 38 Q53 33 58 32 Q61 36 56 38 Z" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 治癒補師↔營養師：生命精華藥劑瓶 + 十字光芒 -->
+              <circle cx="58" cy="46" r="5.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <rect x="56.5" y="38" width="3" height="3" stroke="${stroke}" stroke-width="1.3"/>
+              <path d="M58 28 V33 M55.5 30.5 H60.5" stroke="${subStroke}" stroke-width="1.4" stroke-linecap="round"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 生技補師↔研究專家：DNA雙螺旋生機權杖 -->
+              <line x1="57" y1="24" x2="57" y2="62" stroke="${stroke}" stroke-width="1.6"/>
+              <path d="M53 26 Q61 30 53 34 Q61 38 53 42" fill="none" stroke="${subStroke}" stroke-width="1.4"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 奈米補師↔研發者：六角形奈米醫療蜂群矩陣 -->
+              <line x1="57" y1="26" x2="57" y2="62" stroke="${stroke}" stroke-width="1.6"/>
+              <polygon points="57,20 62,23 62,29 57,32 52,29 52,23" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <circle cx="66" cy="36" r="2" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 元素補師↔高維：高維生命之樹法杖 + 五元素光球 -->
+              <line x1="57" y1="22" x2="57" y2="64" stroke="${stroke}" stroke-width="1.8"/>
+              <circle cx="57" cy="22" r="6.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <path d="M57 18 V26 M53 22 H61" stroke="${subStroke}" stroke-width="1.5"/>
+            `;
+          }
+          break;
+
+        case 7: // 07 星象秘儀·靈性啟蒙系 (卜卦 -> 卡牌師/玄通子 -> 卡牌師/啟蒙者 -> 水晶高導 -> 陣法師)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 卜卦↔玄通學子：三枚占卜銅錢 + 卦象 -->
+              <circle cx="55" cy="37" r="3.2" fill="${fillTint}" stroke="${stroke}" stroke-width="1.3"/>
+              <rect x="54" y="36" width="2" height="2" stroke="${subStroke}" stroke-width="0.9"/>
+              <circle cx="62" cy="44" r="3.2" fill="${fillTint}" stroke="${stroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 卡牌師↔玄通子：三張扇形飛射秘法卡牌 -->
+              <rect x="51" y="33" width="6" height="9" rx="1" transform="rotate(-18 54 37)" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <rect x="56" y="31" width="6" height="9" rx="1" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <rect x="61" y="33" width="6" height="9" rx="1" transform="rotate(18 64 37)" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 卡牌師↔啟蒙者：大阿爾克那聖牌 + 心靈光環 -->
+              <rect x="53" y="29" width="11" height="16" rx="1.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <polygon points="58.5,32 61.5,37 58.5,42 55.5,37" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 水晶高導↔啟靈者：懸浮六棱靈能水晶柱 -->
+              <polygon points="58,24 63,31 63,45 58,52 53,45 53,31" fill="${fillTint}" stroke="${stroke}" stroke-width="1.7"/>
+              <line x1="58" y1="24" x2="58" y2="52" stroke="${subStroke}" stroke-width="1.1"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 陣法師↔大能：掌中周天星斗八卦陣盤 -->
+              <circle cx="58" cy="39" r="9.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.7"/>
+              <polygon points="58,30 66,44 50,44" fill="none" stroke="${subStroke}" stroke-width="1.1"/>
+              <polygon points="58,48 66,34 50,34" fill="none" stroke="${subStroke}" stroke-width="1.1"/>
+            `;
+          }
+          break;
+
+        case 8: // 08 太上符箓·丹鼎咒術系 (符篆門徒 -> 符篆門人 -> 符篆天師 -> 丹道師 -> 丹道大師)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 咒師↔符篆門徒：道冠 + 鎮邪黃符 -->
+              <rect x="36" y="9" width="8" height="4" fill="${fillTint}" stroke="${stroke}" stroke-width="1.3"/>
+              <rect x="53" y="34" width="6" height="13" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <path d="M56 36 L55 39 L57 41 L55 44" fill="none" stroke="${subStroke}" stroke-width="1.1"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 咒術師↔符篆門人：硃砂符筆 + 雙連靈符 -->
+              <line x1="50" y1="49" x2="62" y2="33" stroke="${stroke}" stroke-width="1.7"/>
+              <rect x="61" y="26" width="5" height="10" transform="rotate(15 63 31)" fill="${fillTint}" stroke="${subStroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 大咒術師↔符篆天師：天師法印 + 環繞符箓陣 -->
+              <rect x="53" y="39" width="9" height="9" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <rect x="51" y="25" width="4" height="8" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+              <rect x="62" y="27" width="4" height="8" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 開竅術師↔丹道師：三足煉丹爐 + 靈丹 -->
+              <path d="M51 42 C51 50, 65 50, 65 42 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <line x1="53" y1="48" x2="51" y2="53" stroke="${stroke}" stroke-width="1.5"/>
+              <line x1="63" y1="48" x2="65" y2="53" stroke="${stroke}" stroke-width="1.5"/>
+              <circle cx="58" cy="36" r="2.5" fill="none" stroke="${subStroke}" stroke-width="1.3"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 通竅術師↔丹道大師：九轉金丹仙爐 + 周身通竅星點 -->
+              <circle cx="58" cy="43" r="7.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.8"/>
+              <path d="M51 40 H65 M54 50 L52 55 M62 50 L64 55" stroke="${stroke}" stroke-width="1.6"/>
+              <circle cx="40" cy="43" r="1.4" fill="${subStroke}"/>
+              <circle cx="40" cy="48" r="1.4" fill="${subStroke}"/>
+            `;
+          }
+          break;
+
+        case 9: // 09 紫霄雷法·護國道統系 (道士/法師 -> 氣血道士 -> 神通道士 -> 大神通道士 -> 逍遙道士)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 道士↔法師：桃木法劍 + 三清鈴 -->
+              <line x1="51" y1="50" x2="65" y2="28" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="51" y1="44" x2="56" y2="47" stroke="${stroke}" stroke-width="1.6"/>
+              <path d="M23 44 Q25 39 27 44 Z" fill="${fillTint}" stroke="${subStroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 氣血道士↔高功法師：陽剛氣血掌印 + 法劍 -->
+              <line x1="51" y1="50" x2="65" y2="26" stroke="${stroke}" stroke-width="1.8"/>
+              <circle cx="24" cy="42" r="4.5" fill="${fillTint}" stroke="${subStroke}" stroke-width="1.4"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 神通道士↔施法高功：呼風喚雨拂塵 + 雷雲 -->
+              <line x1="50" y1="52" x2="58" y2="38" stroke="${stroke}" stroke-width="1.8"/>
+              <path d="M58 38 Q65 30 68 38 Q63 36 66 43 Q60 39 58 38" fill="none" stroke="${subStroke}" stroke-width="1.4"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 大神通道士↔護國高功：紫霄神雷長劍 + 閃電弧 -->
+              <line x1="51" y1="54" x2="67" y2="20" stroke="${stroke}" stroke-width="2"/>
+              <polyline points="56,22 61,28 57,33 63,40" fill="none" stroke="${subStroke}" stroke-width="1.4"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 逍遙道士↔洞天隱士：背負御風仙劍 + 掌中洞天寶葫蘆 -->
+              <line x1="25" y1="54" x2="55" y2="18" stroke="${stroke}" stroke-width="2"/>
+              <path d="M58 36 C55 36, 55 41, 58 41 C54 42, 54 50, 59 50 C64 50, 64 42, 60 41 C63 41, 63 36, 58 36 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+            `;
+          }
+          break;
+
+        case 10: // 10 武道真身·道功無極系 (練氣士 -> 真武大師 -> 天人師 -> 虛空修士 -> 真身修士)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 練氣士↔道功傳人：先天真氣拳套 + 氣勁波紋 -->
+              <circle cx="54" cy="44" r="4" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <path d="M60 40 Q64 44 60 48" fill="none" stroke="${subStroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 真武大師↔道功真傳：太極陰陽氣勁雙環 -->
+              <circle cx="56" cy="42" r="6" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <circle cx="24" cy="42" r="4.5" fill="none" stroke="${subStroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 天人師↔道功真人：無極真氣波動 + 額頭道紋 -->
+              <line x1="40" y1="18" x2="40" y2="22" stroke="${subStroke}" stroke-width="1.5"/>
+              <circle cx="57" cy="41" r="7.5" fill="none" stroke="${stroke}" stroke-width="1.6"/>
+              <circle cx="57" cy="41" r="4" fill="${fillTint}" stroke="${subStroke}" stroke-width="1.2"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 虛空修士↔道功天尊：碎空拳勁裂縫 -->
+              <circle cx="55" cy="42" r="5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.8"/>
+              <polyline points="61,33 66,39 62,43 68,50" fill="none" stroke="${subStroke}" stroke-width="1.5"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 真身修士↔道功神尊：背後頂天立地神尊法相虛影 -->
+              <path d="M22 46 L22 24 L31 16 L49 16 L58 24 L58 46" fill="none" stroke="${subStroke}" stroke-width="1.4" stroke-dasharray="3 2"/>
+              <circle cx="56" cy="42" r="5.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.9"/>
+            `;
+          }
+          break;
+
+        case 11: // 11 賽博造物·智械神網系 (碼農/程序員 -> 科技碼農/機械師 -> AI碼農 -> AI代碼英雄 -> AI代碼領主/智網)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 碼農↔程序員：黑框極客眼鏡 + 懸浮筆電 -->
+              <rect x="33" y="26.5" width="5.5" height="3.2" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+              <rect x="41.5" y="26.5" width="5.5" height="3.2" fill="none" stroke="${subStroke}" stroke-width="1.2"/>
+              <path d="M51 45 L62 45 L65 37 L54 37 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 科技碼農↔機械師：靈能扳手 + 浮遊無人機 -->
+              <path d="M51 50 L62 38" stroke="${stroke}" stroke-width="2"/>
+              <circle cx="63" cy="37" r="3" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+              <rect x="55" y="22" width="10" height="4" rx="2" fill="${fillTint}" stroke="${subStroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- AI碼農↔資深開發：全息數據代碼屏 + 神經節點 -->
+              <rect x="51" y="30" width="15" height="18" rx="1.5" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <line x1="54" y1="35" x2="63" y2="35" stroke="${subStroke}" stroke-width="1.2"/>
+              <line x1="54" y1="39" x2="60" y2="39" stroke="${subStroke}" stroke-width="1.2"/>
+              <line x1="54" y1="43" x2="63" y2="43" stroke="${subStroke}" stroke-width="1.2"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- AI代碼英雄↔智能戰機師：賽博護目鏡 + 機械推進翼 -->
+              <rect x="32" y="26" width="16" height="3.5" rx="1" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <polygon points="52,36 70,26 65,42 70,50 52,46" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- AI代碼領主↔智網：賽博神明光環 + 全球數據節點王座 -->
+              <polygon points="40,6 45,11 35,11" fill="${fillTint}" stroke="${stroke}" stroke-width="1.4"/>
+              <circle cx="59" cy="39" r="8" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <line x1="59" y1="31" x2="59" y2="47" stroke="${subStroke}" stroke-width="1.1"/>
+              <line x1="51" y1="39" x2="67" y2="39" stroke="${subStroke}" stroke-width="1.1"/>
+            `;
+          }
+          break;
+
+        case 12: // 12 文曲星輝·言靈創世系 (部落客 -> 賢者/名作家 -> 賢者/暢銷作者 -> 大賢者 -> 先知/國際創作家)
+          if (tier === 0) {
+            propSVG = `
+              <!-- 部落客↔網路作家：靈感羽毛筆 + 隨身筆記本 -->
+              <rect x="52" y="38" width="9" height="12" rx="1" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <path d="M58 42 L67 28 Q63 29 61 35" fill="none" stroke="${subStroke}" stroke-width="1.4"/>
+            `;
+          } else if (tier === 1) {
+            propSVG = `
+              <!-- 賢者↔名作家：浩然文氣卷軸 + 言靈符文 -->
+              <rect x="52" y="32" width="12" height="16" fill="${fillTint}" stroke="${stroke}" stroke-width="1.5"/>
+              <line x1="50" y1="32" x2="66" y2="32" stroke="${stroke}" stroke-width="2"/>
+              <line x1="50" y1="48" x2="66" y2="48" stroke="${stroke}" stroke-width="2"/>
+            `;
+          } else if (tier === 2) {
+            propSVG = `
+              <!-- 賢者↔暢銷作者：黃金暢銷典籍 + 具現化光羽 -->
+              <path d="M51 36 L58 34 L58 48 L51 50 Z M58 34 L65 36 L65 50 L58 48 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.6"/>
+              <path d="M58 29 Q62 23 66 27" fill="none" stroke="${subStroke}" stroke-width="1.3"/>
+            `;
+          } else if (tier === 3) {
+            propSVG = `
+              <!-- 大賢者↔跨國作家：文曲星輝巨筆 + 環繞星辰文字 -->
+              <line x1="50" y1="54" x2="66" y2="22" stroke="${stroke}" stroke-width="2"/>
+              <polygon points="66,22 69,18 64,19" fill="${stroke}"/>
+              <circle cx="53" cy="28" r="1.5" fill="${subStroke}"/>
+              <circle cx="67" cy="36" r="1.5" fill="${subStroke}"/>
+            `;
+          } else {
+            propSVG = `
+              <!-- 先知↔國際創作家：創世預言書 + 文曲星辰神輪 -->
+              <path d="M50 35 L59 32 L59 49 L50 52 Z M59 32 L68 35 L68 52 L59 49 Z" fill="${fillTint}" stroke="${stroke}" stroke-width="1.8"/>
+              <polygon points="59,18 61,23 66,23 62,26 63,31 59,28 55,31 56,26 52,23 57,23" fill="${fillTint}" stroke="${subStroke}" stroke-width="1.1"/>
+            `;
+          }
+          break;
+      }
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 80 80" class="mini-char-svg ${glowClass} shrink-0 overflow-visible" aria-label="${isMale ? '男角色藍色線稿' : '女角色粉紅線稿'}">
+          ${auraSVG}
+          ${bodySVG}
+          ${hairSVG}
+          ${faceSVG}
+          ${propSVG}
+        </svg>
+      `;
+    }
+
+    /**
+     * 生成單張或雙人迷你角色展示區塊（支援 'both' | 'male' | 'female'）
+     */
+    function renderMiniCharacterPairHTML(pathId, tier, size = 66, compact = false) {
+      const showMale = miniGenderMode === 'both' || miniGenderMode === 'male';
+      const showFemale = miniGenderMode === 'both' || miniGenderMode === 'female';
+
+      const maleBlock = showMale ? `
+        <div class="mini-char-box flex flex-col items-center justify-center rounded-xl bg-sky-950/25 border border-sky-500/30 px-2 py-1.5 relative overflow-hidden">
+          <span class="absolute top-1 left-1.5 text-[9px] font-cyber font-bold text-sky-400">♂ 男</span>
+          ${generateMiniCharacterSVG(pathId, tier, 'male', size)}
+        </div>
+      ` : '';
+
+      const femaleBlock = showFemale ? `
+        <div class="mini-char-box flex flex-col items-center justify-center rounded-xl bg-pink-950/25 border border-pink-500/30 px-2 py-1.5 relative overflow-hidden">
+          <span class="absolute top-1 left-1.5 text-[9px] font-cyber font-bold text-pink-400">♀ 女</span>
+          ${generateMiniCharacterSVG(pathId, tier, 'female', size)}
+        </div>
+      ` : '';
+
+      const gridCols = (showMale && showFemale) ? 'grid-cols-2' : 'grid-cols-1';
+      return `
+        <div class="grid ${gridCols} gap-2 ${compact ? 'my-0.5' : 'my-1'}">
+          ${maleBlock}
+          ${femaleBlock}
+        </div>
+      `;
+    }
+
+    // 六維屬性標籤
+    const STAT_LABELS = ['武力', '靈能', '智謀', '技藝', '影響力', '氣運'];
+
+    // 應用狀態（支援雙命格職業卡槽與無覺醒卸下狀態）
+    let currentView = 'tier'; // 'tier' | 'tree' | 'unawakened'
+    let selectedTier = 0;     // 0, 1, 2, 3, 4, or 'all'
+    let searchQuery = '';
+    let activeSlotIndex = 0;  // 0: 主命格卡槽, 1: 副命格卡槽
+    let equippedSlots = [
+      { pathId: 2, tier: 0 }, // 卡槽 1 預設：新手✦射手↔便利店員
+      { pathId: 1, tier: 0 }  // 卡槽 2 預設：新手✦隱藏職業↔觀察者ALLinONE
+    ];
+    let activeJob = equippedSlots[0]; // 當前啟用卡槽（若為 null 則代表未裝備/無覺醒狀態）
+    let equippedGender = 'male'; // 'male' (男角) | 'female' (女角)
+
+    function setEquippedGender(gender, refreshModal = false) {
+      if (gender !== 'male' && gender !== 'female') return;
+      equippedGender = gender;
+      updateHUD();
+      persistClassCodexState();
+      if (refreshModal && modalJob) {
+        openJobModal(modalJob.pathId, modalJob.tier);
+      }
+      showToast(`已切換角色性別為：【${gender === 'male' ? '♂ 男角' : '♀ 女角'}】`);
+    }
+
+    function toggleEquippedGender() {
+      setEquippedGender(equippedGender === 'male' ? 'female' : 'male', Boolean(modalJob && !document.getElementById('detailModal').classList.contains('hidden')));
+    }
+    let syncedTierItem = { pathId: 1, tier: 0 }; // 「階級圖鑑檢視」動態同步追蹤項目
+    let syncedTreeItem = { pathId: 1, tier: 0 }; // 「12系進階樹總覽」動態同步追蹤項目
+    let modalJob = null;
+    let isInfoBannerCollapsed = false;
+    let isHudDrawerOpen = false;
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', async () => {
+      initHudQuickSelectors();
+      renderTierTabs();
+      updateHUD();
+      renderMainContent();
+      await loadCodexFromSave();
+    });
+
+    window.addEventListener('focus', () => {
+      loadCodexFromSave();
+    });
+
+    // 點擊頁面其他區域時自動收合頂部裝備職業卡抽屜
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('hudEquipWrapper');
+      if (isHudDrawerOpen && wrapper && !wrapper.contains(e.target)) {
+        toggleHudEquipDrawer(false);
+      }
+    });
+
+    // 收起 / 展開統計與提示資訊列（同步收起與展開主內容網格）
+    function toggleInfoBanner(forceState) {
+      isInfoBannerCollapsed = typeof forceState === 'boolean' ? forceState : !isInfoBannerCollapsed;
+      const expandedBox = document.getElementById('infoBannerBox');
+      const collapsedBox = document.getElementById('infoBannerCollapsedBox');
+      const contentGrid = document.getElementById('contentGrid');
+
+      if (isInfoBannerCollapsed) {
+        expandedBox.classList.add('hidden');
+        collapsedBox.classList.remove('hidden');
+        collapsedBox.classList.add('flex');
+        if (contentGrid) contentGrid.classList.add('hidden');
+      } else {
+        expandedBox.classList.remove('hidden');
+        collapsedBox.classList.add('hidden');
+        collapsedBox.classList.remove('flex');
+        if (contentGrid) contentGrid.classList.remove('hidden');
+      }
+    }
+
+    // 計算戰力值 (Combat Power)
+    function calculateCombatPower(path, tier) {
+      const base = TIER_INFO[tier].powerBase;
+      const statSum = path.baseStats.reduce((a, b) => a + b, 0);
+      const hiddenMultiplier = path.isHidden ? 1.35 : 1.0;
+      const total = Math.round(base * (statSum / 450) * hiddenMultiplier);
+      return total.toLocaleString('en-US');
+    }
+
+    // 計算該階級的六維實際數值 (隨階級成長)
+    function getScaledStats(baseStats, tier, isHidden) {
+      const tierScale = [0.22, 0.40, 0.62, 0.82, 1.0][tier];
+      return baseStats.map(val => {
+        const bonus = isHidden ? 8 : 0;
+        return Math.min(100, Math.round(val * tierScale + bonus + tier * 4));
+      });
+    }
+
+    // 切換檢視模式
+    function setViewMode(mode) {
+      currentView = mode;
+      const btnTier = document.getElementById('btnViewTier');
+      const btnTree = document.getElementById('btnViewTree');
+      const btnUnawakened = document.getElementById('btnViewUnawakened');
+      const tierTabs = document.getElementById('tierTabsContainer');
+
+      const inactiveClass = 'flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-400 hover:text-white';
+      btnTier.className = inactiveClass;
+      btnTree.className = inactiveClass;
+      if (btnUnawakened) btnUnawakened.className = inactiveClass;
+
+      if (mode === 'tier') {
+        btnTier.className = 'flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-sky-600 to-blue-600 text-white shadow-md';
+        tierTabs.classList.remove('hidden');
+      } else if (mode === 'tree') {
+        btnTree.className = 'flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-purple-600 to-sky-600 text-white shadow-md';
+        tierTabs.classList.add('hidden');
+      } else if (mode === 'unawakened') {
+        if (btnUnawakened) {
+          btnUnawakened.className = 'flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition-all bg-gradient-to-r from-rose-600 to-amber-600 text-white shadow-md';
+        }
+        tierTabs.classList.add('hidden');
+      }
+      renderMainContent();
+    }
+
+    // 渲染頂部階級 Tabs
+    function renderTierTabs() {
+      const container = document.getElementById('tierTabsContainer');
+      const tabs = [
+        ...TIER_INFO.map(t => ({ id: t.id, label: t.label, sub: t.en.split('·')[0].trim() })),
+        { id: 'all', label: '全部階級 (60)', sub: 'ALL TIERS' }
+      ];
+
+      container.innerHTML = tabs.map(tab => {
+        const isActive = selectedTier === tab.id;
+        return `
+          <button 
+            onclick="selectTier(${typeof tab.id === 'string' ? `'${tab.id}'` : tab.id})"
+            class="shrink-0 px-4 py-2.5 rounded-xl border text-left transition-all flex items-center gap-2.5 ${
+              isActive 
+                ? 'bg-gradient-to-r from-sky-500/20 to-purple-500/20 border-sky-400 text-white shadow-[0_0_15px_rgba(6,182,212,0.25)]' 
+                : 'bg-panel/70 border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200'
+            }"
+          >
+            <span class="text-sm font-black">${tab.label}</span>
+            <span class="text-[10px] font-cyber tracking-wider opacity-70 hidden sm:inline">${tab.sub}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTier(tierId) {
+      selectedTier = tierId;
+      renderTierTabs();
+      renderMainContent();
+    }
+
+    // 搜尋處理
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderMainContent();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      handleSearch('');
+    }
+
+    // 渲染主內容區
+    function renderMainContent() {
+      const grid = document.getElementById('contentGrid');
+      const statusText = document.getElementById('viewStatusText');
+
+      if (currentView === 'tier') {
+        renderTierCards(grid, statusText);
+      } else if (currentView === 'tree') {
+        renderEvolutionTrees(grid, statusText);
+      } else {
+        renderUnawakenedView(grid, statusText);
+      }
+    }
+
+    // 視圖 3：無覺醒者專屬面板
+    function renderUnawakenedView(container, statusEl) {
+      statusEl.innerHTML = `顯示：<span class="text-rose-300 font-bold">無覺醒者特別檔案</span>（無法轉職職業與新手、一階、2階、3階、4階）`;
+      const collapsedSummary = document.getElementById('collapsedSummaryText');
+      if (collapsedSummary) {
+        collapsedSummary.innerHTML = `目前檢視：<span class="text-rose-300 font-bold">無覺醒者特別檔案</span>（無職業階級限制）`;
+      }
+
+      const lockedTiers = ['新手', '一階', '2階', '3階', '4階'];
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- 核心狀態聲明卡 -->
+          <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900/95 via-rose-950/25 to-amber-950/25 border border-rose-500/40 p-6 sm:p-8 shadow-2xl">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div class="space-y-3 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-cyber tracking-wider">
+                  <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+                  UNAWAKENED PROTOCOL · 零靈能序列
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-wide text-white">
+                  無覺醒者 · 無職業生存路徑
+                </h2>
+                <p class="text-sm sm:text-base text-rose-200/95 font-bold bg-rose-950/50 border border-rose-500/30 rounded-xl px-4 py-3 leading-relaxed">
+                  ⚠️ 無覺醒者無法轉職職業與新手、一階、2階、3階、4階
+                </p>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  未被都市靈能矩陣授予任何「裡世界位格」與「轉職序列」的特殊個體。雖無法踏入傳統五階晉升體系，卻也因此不受職業規則束縛，必須依靠純粹的「無職業者技能」與「念系統2.0」在殘酷考驗中殺出一條生路。
+                </p>
+              </div>
+
+              <!-- 封鎖階級狀態視覺化 -->
+              <div class="bg-void/85 border border-slate-800 rounded-2xl p-4 sm:p-5 shrink-0 space-y-3">
+                <div class="text-xs font-bold text-slate-400 flex items-center justify-between gap-4">
+                  <span>傳統轉職權限檢測</span>
+                  <span class="font-cyber text-rose-400">ACCESS DENIED</span>
+                </div>
+                <div class="grid grid-cols-5 gap-2">
+                  ${lockedTiers.map(tierLabel => `
+                    <div class="px-2.5 py-2 rounded-xl bg-slate-900/90 border border-rose-500/25 text-center opacity-75">
+                      <div class="text-xs font-bold text-slate-400 line-through">${tierLabel}</div>
+                      <div class="text-[10px] text-rose-400 font-cyber mt-0.5">LOCKED</div>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="text-[11px] text-slate-500 text-center">
+                  全 12 系職業樹（共 60 種轉職位格）皆無法覺醒
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 兩大行動抉擇與傳送門按鈕卡片 -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            
+            <!-- 卡片 1：無職業者謎團按鈕 -->
+            <div class="rounded-2xl bg-panel/90 border border-rose-500/35 hover:border-rose-400/70 p-6 flex flex-col justify-between gap-5 transition-all shadow-lg hover:shadow-rose-500/15">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-bold">
+                    試煉檔案 01 · 生存抉擇
+                  </span>
+                  <span class="text-xs font-cyber text-slate-500">MYSTERY TRIAL</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-white">
+                  無職業者謎團
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed bg-void/70 border border-slate-800 rounded-xl p-4">
+                  無覺醒者被殘酷淘汰...還是發揮無職業者的技能來闖過謎團!!!
+                </p>
+              </div>
+
+              <a 
+                href="https://youtu.be/DMNg7IRGShQ?si=CicvfWVABiTa40gf" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-500 hover:to-orange-500 text-white text-sm font-black shadow-lg hover:scale-[1.01] transition-all"
+              >
+                <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>無職業者謎團按鈕</span>
+                <span class="text-xs opacity-90">↗</span>
+              </a>
+            </div>
+
+            <!-- 卡片 2：無職業者技能按鈕 -->
+            <div class="rounded-2xl bg-panel/90 border border-amber-500/35 hover:border-amber-400/70 p-6 flex flex-col justify-between gap-5 transition-all shadow-lg hover:shadow-amber-500/15">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-bold">
+                    修煉檔案 02 · 念系統 2.0
+                  </span>
+                  <span class="text-xs font-cyber text-slate-500">NEN SYSTEM 2.0</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-black text-white">
+                  無職業者技能
+                </h3>
+                <p class="text-sm text-slate-300 leading-relaxed bg-void/70 border border-slate-800 rounded-xl p-4">
+                  無覺醒者快來學會利用念系統2.0選出專長環境...輕鬆掌握無職業者的技能，解開今年的謎團!!!
+                </p>
+              </div>
+
+              <a 
+                href="https://youtu.be/BlQqXlUTVLU?si=KSx2jANyztgGP0Dw" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-purple-600 hover:from-amber-400 hover:to-purple-500 text-white text-sm font-black shadow-lg hover:scale-[1.01] transition-all"
+              >
+                <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>無職業者技能按鈕</span>
+                <span class="text-xs opacity-90">↗</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      `;
+    }
+
+    // 視圖 1：階級網格卡片
+    function renderTierCards(container, statusEl) {
+      let items = [];
+
+      PATH_LINES.forEach(path => {
+        path.jobs.forEach(job => {
+          if (selectedTier !== 'all' && job.tier !== selectedTier) return;
+
+          // 搜尋過濾
+          if (searchQuery) {
+            const matchStr = `${job.exactString} ${path.seriesName} ${job.desc}`.toLowerCase();
+            if (!matchStr.includes(searchQuery)) return;
+          }
+
+          items.push({ path, job });
+        });
+      });
+
+      const tierName = selectedTier === 'all' ? '全階級' : TIER_INFO[selectedTier].label;
+      statusEl.innerHTML = `顯示：<span class="text-sky-300 font-bold">${tierName}</span> 共 <span class="text-white font-bold">${items.length}</span> 項職業檔案`;
+      const collapsedSummary = document.getElementById('collapsedSummaryText');
+      if (collapsedSummary) {
+        collapsedSummary.innerHTML = `目前檢視：<span class="text-sky-300 font-bold">${tierName}</span>（共 <span class="text-white font-bold">${items.length}</span> 項）`;
+      }
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center py-16 text-center bg-panel/50 rounded-2xl border border-slate-800">
+            <div class="text-4xl mb-3">🔮</div>
+            <p class="text-slate-300 font-bold">未檢索到符合「${escapeHTML(searchQuery)}」的命格序列</p>
+            <p class="text-xs text-slate-500 mt-1">請嘗試搜尋其他奇幻職業（如：道士、坦克、補師）或現代身分（如：料理、便利店、AI）</p>
+            <button onclick="clearSearch()" class="mt-4 px-4 py-1.5 rounded-lg bg-sky-600/20 border border-sky-500/40 text-sky-300 text-xs hover:bg-sky-600/30">清除搜尋條件</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          ${items.map(({ path, job }) => createJobCardHTML(path, job)).join('')}
+        </div>
+      `;
+    }
+
+    // 單張職業卡片 HTML
+    function createJobCardHTML(path, job) {
+      const isEquipped = activeJob && activeJob.pathId === path.pathId && activeJob.tier === job.tier;
+      const tierMeta = TIER_INFO[job.tier];
+      const power = calculateCombatPower(path, job.tier);
+      const numBadge = String(path.pathId).padStart(2, '0');
+
+      const tierBadgeColors = [
+        'bg-slate-800 text-slate-300 border-slate-600',
+        'bg-sky-950/80 text-sky-300 border-sky-500/40',
+        'bg-blue-950/80 text-blue-300 border-blue-500/40',
+        'bg-purple-950/80 text-purple-300 border-purple-500/40',
+        'bg-amber-950/80 text-amber-300 border-amber-500/50'
+      ][job.tier];
+
+      return `
+        <div 
+          onmouseenter="syncTierItemTitle(${path.pathId}, ${job.tier})"
+          onclick="syncTierItemTitle(${path.pathId}, ${job.tier}); openJobModal(${path.pathId}, ${job.tier})"
+          class="cursor-pointer rounded-2xl p-4 flex flex-col justify-between gap-3.5 relative group ${path.isHidden ? 'LR-card' : 'normal-card'}"
+        >
+          <!-- 頂部標籤列 -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-cyber px-2 py-0.5 rounded-md border ${tierBadgeColors}">
+                ${tierMeta.label}
+              </span>
+              <span class="text-[11px] font-cyber text-slate-500">#${numBadge}</span>
+            </div>
+
+            ${path.isHidden 
+              ? `<span class="LR-badge text-[10px] font-cyber font-black text-void px-2 py-0.5 rounded-full tracking-wider shadow">LR 隱藏命格</span>` 
+              : `<span class="text-[10px] text-slate-400 truncate max-w-[120px]">${path.seriesName.split('·')[1]}</span>`
+            }
+          </div>
+
+          <!-- 60種職業專屬迷你角色線條構圖（男：藍線 / 女：粉紅線） -->
+          ${renderMiniCharacterPairHTML(path.pathId, job.tier, 64, false)}
+
+          <!-- 核心雙向名稱展示 (一字不漏呈現完整字串 + 雙軌視覺拆解) -->
+          <div class="space-y-2.5 my-1">
+            <!-- 完整精準字串 -->
+            <div class="text-xs sm:text-[13px] font-bold tracking-wide px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/5 text-center ${path.isHidden ? 'text-amber-300' : 'text-sky-200'}">
+              ${job.exactString}
+            </div>
+
+            <!-- 裡世界 vs 表世界 視覺對照 -->
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 pt-1">
+              <div class="bg-purple-950/30 border border-purple-500/25 rounded-xl p-2 text-center">
+                <div class="text-[10px] text-purple-300/80 mb-0.5">裡世界·奇幻</div>
+                <div class="text-sm font-black text-white truncate">${job.fantasy}</div>
+              </div>
+
+              <div class="text-sky-400 font-bold text-sm px-0.5 animate-pulse">↔</div>
+
+              <div class="bg-sky-950/30 border border-sky-500/25 rounded-xl p-2 text-center">
+                <div class="text-[10px] text-sky-300/80 mb-0.5">表世界·都市</div>
+                <div class="text-sm font-black text-white truncate">${job.modern}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 簡介預覽 -->
+          <p class="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+            ${job.desc}
+          </p>
+
+          <!-- 底部戰力與裝備狀態 -->
+          <div class="pt-2.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-1 text-slate-400">
+              <span>戰力</span>
+              <span class="font-cyber font-bold ${path.isHidden ? 'text-amber-400' : 'text-slate-200'}">${power}</span>
+            </div>
+
+            ${isEquipped 
+              ? `<span class="flex items-center gap-1 text-[11px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-md">● 當前轉職</span>`
+              : `<span class="text-[11px] text-sky-400 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">檢視詳情 →</span>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // 視圖 2：12系完整進階樹總覽
+    function renderEvolutionTrees(container, statusEl) {
+      const filteredPaths = PATH_LINES.filter(path => {
+        if (!searchQuery) return true;
+        const combined = `${path.seriesName} ` + path.jobs.map(j => `${j.exactString} ${j.desc}`).join(' ');
+        return combined.toLowerCase().includes(searchQuery);
+      });
+
+      statusEl.innerHTML = `顯示：<span class="text-purple-300 font-bold">12系完整進化鏈視角</span>（共 ${filteredPaths.length} 條轉職路線）`;
+      const collapsedSummary = document.getElementById('collapsedSummaryText');
+      if (collapsedSummary) {
+        collapsedSummary.innerHTML = `目前檢視：<span class="text-purple-300 font-bold">12系進化鏈</span>（共 <span class="text-white font-bold">${filteredPaths.length}</span> 條路線）`;
+      }
+
+      if (filteredPaths.length === 0) {
+        container.innerHTML = `
+          <div class="flex flex-col items-center justify-center py-16 text-center bg-panel/50 rounded-2xl border border-slate-800">
+            <p class="text-slate-300 font-bold">未找到包含「${escapeHTML(searchQuery)}」的進階路線</p>
+            <button onclick="clearSearch()" class="mt-3 px-4 py-1.5 rounded-lg bg-sky-600/20 border border-sky-500/40 text-sky-300 text-xs">重置搜尋</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          ${filteredPaths.map(path => {
+            const numBadge = String(path.pathId).padStart(2, '0');
+            return `
+              <div class="rounded-2xl p-4 sm:p-5 ${path.isHidden ? 'LR-card' : 'bg-panel/90 border border-slate-800'}">
+                <!-- 路線標題 -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800/80">
+                  <div class="flex items-center gap-2.5">
+                    <span class="font-cyber text-xs font-bold px-2.5 py-1 rounded-lg ${path.isHidden ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-sky-300'}">
+                      序列 ${numBadge}
+                    </span>
+                    <h3 class="text-base sm:text-lg font-black text-white">${path.seriesName}</h3>
+                    ${path.isHidden ? '<span class="LR-badge text-[10px] font-cyber font-black text-void px-2 py-0.5 rounded-full">LR 隱藏系列</span>' : ''}
+                  </div>
+                  <span class="text-xs text-slate-400">點擊任意節點可查看該階級詳細六維與技能</span>
+                </div>
+
+                <!-- 5階橫向進化鏈 -->
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-3 relative">
+                  ${path.jobs.map((job, idx) => {
+                    const isEquipped = activeJob && activeJob.pathId === path.pathId && activeJob.tier === job.tier;
+                    const tierMeta = TIER_INFO[job.tier];
+                    return `
+                      <div 
+                        onmouseenter="syncTreeItemTitle(${path.pathId}, ${job.tier})"
+                        onclick="syncTreeItemTitle(${path.pathId}, ${job.tier}); openJobModal(${path.pathId}, ${job.tier})"
+                        class="cursor-pointer rounded-xl p-3 bg-void/80 border transition-all hover:scale-[1.02] flex flex-col justify-between gap-2 relative ${
+                          isEquipped 
+                            ? 'border-emerald-400 shadow-[0_0_15px_rgba(52,211,153,0.2)]' 
+                            : 'border-slate-800 hover:border-sky-400/60'
+                        }"
+                      >
+                        <div class="flex items-center justify-between">
+                          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-800/90 text-sky-300">
+                            ${tierMeta.label}
+                          </span>
+                          ${isEquipped ? '<span class="text-[10px] text-emerald-400 font-bold">● 當前</span>' : `<span class="text-[10px] font-cyber text-slate-500">LV.${idx + 1}</span>`}
+                        </div>
+
+                        <!-- 迷你角色雙線稿預覽 -->
+                        ${renderMiniCharacterPairHTML(path.pathId, job.tier, 50, true)}
+
+                        <div class="my-1">
+                          <div class="text-xs font-bold ${path.isHidden ? 'text-amber-300' : 'text-white'} leading-snug">
+                            ${job.exactString}
+                          </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1.5 border-t border-slate-800/70">
+                          <span class="text-purple-300 truncate max-w-[45%]">${job.fantasy}</span>
+                          <span>↔</span>
+                          <span class="text-sky-300 truncate max-w-[45%]">${job.modern}</span>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // 同步「階級圖鑑檢視」滑鼠懸停或點擊的項目名稱（連動展開區與精簡資料框）
+    function syncTierItemTitle(pathId, tier) {
+      const path = PATH_LINES.find(p => p.pathId === pathId);
+      if (!path) return;
+      const job = path.jobs.find(j => j.tier === tier);
+      if (!job) return;
+
+      syncedTierItem = { pathId, tier };
+
+      const bannerBtn = document.getElementById('activeTierSyncBtn');
+      const bannerText = document.getElementById('activeTierSyncText');
+      const collapsedBtn = document.getElementById('collapsedTierSyncBtn');
+      const collapsedText = document.getElementById('collapsedTierSyncText');
+
+      if (bannerBtn && bannerText) {
+        if (path.isHidden) {
+          bannerBtn.className = 'cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 hover:border-amber-300 text-amber-300 font-bold transition-all shadow-sm hover:scale-[1.02]';
+          bannerText.textContent = `LR 隱藏命格 (01號系列)｜${job.exactString}`;
+        } else {
+          bannerBtn.className = 'cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 hover:border-sky-300 text-sky-200 font-bold transition-all shadow-sm hover:scale-[1.02]';
+          bannerText.textContent = job.exactString;
+        }
+      }
+
+      if (collapsedBtn && collapsedText) {
+        if (path.isHidden) {
+          collapsedBtn.className = 'cursor-pointer inline-flex items-center gap-1 text-[11px] text-amber-300/95 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 hover:border-amber-300 px-2.5 py-0.5 rounded-md font-bold transition-all shadow-sm hover:scale-[1.02]';
+          collapsedText.textContent = `★ LR 隱藏命格 (01號系列)｜${job.exactString}`;
+        } else {
+          collapsedBtn.className = 'cursor-pointer inline-flex items-center gap-1 text-[11px] text-sky-200 bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 hover:border-sky-300 px-2.5 py-0.5 rounded-md font-bold transition-all shadow-sm hover:scale-[1.02]';
+          collapsedText.textContent = `✦ ${job.exactString}`;
+        }
+      }
+    }
+
+    // 同步「12系進階樹總覽」滑鼠懸停或點擊的項目名稱（連動展開區與精簡資料框）
+    function syncTreeItemTitle(pathId, tier) {
+      const path = PATH_LINES.find(p => p.pathId === pathId);
+      if (!path) return;
+      const job = path.jobs.find(j => j.tier === tier);
+      if (!job) return;
+
+      syncedTreeItem = { pathId, tier };
+
+      const bannerBtn = document.getElementById('activeTreeSyncBtn');
+      const bannerText = document.getElementById('activeTreeSyncText');
+      const collapsedBtn = document.getElementById('collapsedTreeSyncBtn');
+      const collapsedText = document.getElementById('collapsedTreeSyncText');
+
+      if (bannerBtn && bannerText) {
+        if (path.isHidden) {
+          bannerBtn.className = 'cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 hover:border-amber-300 text-amber-300 font-bold transition-all shadow-sm hover:scale-[1.02]';
+          bannerText.textContent = `LR 隱藏命格 (01號系列)｜${job.exactString}`;
+        } else {
+          bannerBtn.className = 'cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/40 hover:border-purple-300 text-purple-200 font-bold transition-all shadow-sm hover:scale-[1.02]';
+          bannerText.textContent = job.exactString;
+        }
+      }
+
+      if (collapsedBtn && collapsedText) {
+        if (path.isHidden) {
+          collapsedBtn.className = 'cursor-pointer inline-flex items-center gap-1 text-[11px] text-amber-300/95 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 hover:border-amber-300 px-2.5 py-0.5 rounded-md font-bold transition-all shadow-sm hover:scale-[1.02]';
+          collapsedText.textContent = `★ LR 隱藏命格 (01號系列)｜${job.exactString}`;
+        } else {
+          collapsedBtn.className = 'cursor-pointer inline-flex items-center gap-1 text-[11px] text-purple-200 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/35 hover:border-purple-300 px-2.5 py-0.5 rounded-md font-bold transition-all shadow-sm hover:scale-[1.02]';
+          collapsedText.textContent = `✦ ${job.exactString}`;
+        }
+      }
+    }
+
+    // 點擊【階級圖鑑檢視】同步按鈕打開檢視詳情
+    function openSyncedTierItemModal() {
+      if (syncedTierItem && syncedTierItem.pathId != null && syncedTierItem.tier != null) {
+        openJobModal(syncedTierItem.pathId, syncedTierItem.tier);
+      }
+    }
+
+    // 點擊【12系進階樹總覽】同步按鈕打開檢視詳情
+    function openSyncedTreeItemModal() {
+      if (syncedTreeItem && syncedTreeItem.pathId != null && syncedTreeItem.tier != null) {
+        openJobModal(syncedTreeItem.pathId, syncedTreeItem.tier);
+      }
+    }
+
+    // 開啟職業詳情 Modal
+    function openJobModal(pathId, tier) {
+      const path = PATH_LINES.find(p => p.pathId === pathId);
+      const job = path.jobs.find(j => j.tier === tier);
+      if (!path || !job) return;
+
+      modalJob = { pathId, tier };
+      const isEquipped = activeJob && activeJob.pathId === pathId && activeJob.tier === tier;
+      const tierMeta = TIER_INFO[tier];
+      const power = calculateCombatPower(path, tier);
+      const scaledStats = getScaledStats(path.baseStats, tier, path.isHidden);
+
+      const modalContent = document.getElementById('modalContent');
+      modalContent.innerHTML = `
+        <!-- 頭部標題資訊 -->
+        <div class="space-y-3 pr-8">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">
+              ${tierMeta.label} · ${tierMeta.en}
+            </span>
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300">
+              ${path.seriesName}
+            </span>
+            ${path.isHidden ? '<span class="LR-badge text-xs font-cyber font-black text-void px-2.5 py-0.5 rounded-full">LR 隱藏命格</span>' : ''}
+          </div>
+
+          <h2 class="text-xl sm:text-2xl font-black tracking-wide ${path.isHidden ? 'text-amber-300' : 'text-white'}">
+            ${job.exactString}
+          </h2>
+
+          <!-- 專屬雙角色線條構圖立繪展示區（男生：藍色線條 / 女生：粉紅色線條） -->
+          <div class="bg-void/80 border border-slate-800 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-300">職業雙性別迷你角色線條構圖（第 ${String((path.pathId - 1) * 5 + job.tier + 1).padStart(2, '0')} / 60 型）</span>
+              <div class="flex items-center gap-2 text-[11px]">
+                <span class="text-sky-400 font-bold">♂ 男角：藍色線稿</span>
+                <span class="text-slate-600">|</span>
+                <span class="text-pink-400 font-bold">♀ 女角：粉紅線稿</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="flex flex-col items-center justify-center rounded-xl bg-sky-950/25 border border-sky-500/35 py-3 px-2 relative">
+                <span class="absolute top-2 left-2.5 text-[10px] font-cyber font-bold text-sky-400 bg-sky-500/10 px-1.5 py-0.5 rounded border border-sky-500/30">♂ MALE · 藍線構圖</span>
+                ${generateMiniCharacterSVG(path.pathId, job.tier, 'male', 96)}
+              </div>
+              <div class="flex flex-col items-center justify-center rounded-xl bg-pink-950/25 border border-pink-500/35 py-3 px-2 relative">
+                <span class="absolute top-2 left-2.5 text-[10px] font-cyber font-bold text-pink-400 bg-pink-500/10 px-1.5 py-0.5 rounded border border-pink-500/30">♀ FEMALE · 粉紅線稿</span>
+                ${generateMiniCharacterSVG(path.pathId, job.tier, 'female', 96)}
+              </div>
+            </div>
+          </div>
+
+          <!-- 雙重身分徽章 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-purple-950/35 border border-purple-500/30">
+              <span class="text-xs text-purple-300">裡世界·修真奇幻位格</span>
+              <span class="text-base font-black text-white">${job.fantasy}</span>
+            </div>
+            <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-sky-950/35 border border-sky-500/30">
+              <span class="text-xs text-sky-300">表世界·現代都市身分</span>
+              <span class="text-base font-black text-white">${job.modern}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 完整進階鏈點擊跳轉條 -->
+        <div class="bg-void/90 p-3.5 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span>同系轉職進階序列（點擊可直接切換階級）</span>
+            <span class="font-cyber text-amber-400">戰力評估：${power}</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+            ${path.jobs.map(step => {
+              const isCurrentStep = step.tier === tier;
+              return `
+                <button 
+                  onclick="openJobModal(${path.pathId}, ${step.tier})"
+                  class="p-2 rounded-lg border text-center transition-all flex flex-col items-center justify-center gap-0.5 ${
+                    isCurrentStep 
+                      ? 'bg-sky-500/20 border-sky-400 text-white shadow-inner' 
+                      : 'bg-panel border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200'
+                  }"
+                >
+                  <span class="text-[10px] font-bold ${isCurrentStep ? 'text-sky-300' : 'text-slate-500'}">${TIER_INFO[step.tier].label}</span>
+                  <span class="text-[11px] font-bold truncate w-full">${step.fantasy}</span>
+                  <span class="text-[10px] text-slate-400 truncate w-full hidden sm:block">${step.modern}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- 中間區塊：左六維能力值 + 右職業背景與核心技能 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+          
+          <!-- 六維屬性進度條與SVG雷達圖 -->
+          <div class="md:col-span-5 bg-void/70 p-4 rounded-xl border border-slate-800/90 flex flex-col justify-between">
+            <div class="text-xs font-bold text-slate-300 mb-2 flex items-center justify-between">
+              <span>六維命格參數</span>
+              <span class="text-[10px] font-cyber text-sky-400">MAX 100</span>
+            </div>
+
+            <!-- SVG 六邊形雷達圖 -->
+            <div class="flex justify-center my-1">
+              ${generateRadarSVG(scaledStats, path.isHidden)}
+            </div>
+
+            <!-- 數值條 -->
+            <div class="space-y-2 mt-2">
+              ${STAT_LABELS.map((label, idx) => {
+                const val = scaledStats[idx];
+                const barColor = path.isHidden 
+                  ? 'from-amber-400 to-purple-500' 
+                  : 'from-sky-400 to-blue-500';
+                return `
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-[11px]">
+                      <span class="text-slate-400">${label}</span>
+                      <span class="font-cyber font-bold text-slate-200">${val}</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r ${barColor} rounded-full transition-all duration-500" style="width: ${val}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 職業背景與專屬技能 -->
+          <div class="md:col-span-7 flex flex-col justify-between space-y-4">
+            <div class="bg-void/70 p-4 rounded-xl border border-slate-800/90 space-y-2">
+              <div class="text-xs font-bold text-sky-300 flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                雙界融合檔案紀要
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                ${job.desc}
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold text-purple-300 flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                覺醒核心神通 / 都市靈能
+              </div>
+              ${job.skills.map(skill => `
+                <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700/80 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-white">【${skill.name}】</span>
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">${skill.type}</span>
+                  </div>
+                  <p class="text-xs text-slate-400 leading-relaxed">${skill.detail}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 底部操作列：角色性別選擇與模擬轉職按鈕 -->
+        <div class="pt-3 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs text-slate-400">選擇角色性別：</span>
+            <button type="button" onclick="setEquippedGender('male', true)" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all ${
+              equippedGender === 'male'
+                ? 'bg-sky-500/25 border-sky-400 text-sky-200 shadow-sm'
+                : 'bg-panel border-slate-700 text-slate-400 hover:text-sky-300'
+            }">♂ 男角</button>
+            <button type="button" onclick="setEquippedGender('female', true)" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all ${
+              equippedGender === 'female'
+                ? 'bg-pink-500/25 border-pink-400 text-pink-200 shadow-sm'
+                : 'bg-panel border-slate-700 text-slate-400 hover:text-pink-300'
+            }">♀ 女角</button>
+          </div>
+          <div class="flex items-center gap-2.5 w-full sm:w-auto">
+            <button onclick="closeModal()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition-colors">
+              關閉視窗
+            </button>
+            <button 
+              onclick="equipJob(${path.pathId}, ${job.tier})"
+              class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all shadow-lg ${
+                isEquipped 
+                  ? 'bg-emerald-600/30 border border-emerald-400 text-emerald-300 cursor-default' 
+                  : 'bg-gradient-to-r from-sky-500 to-purple-600 hover:from-sky-400 hover:to-purple-500 text-white'
+              }"
+            >
+              ${isEquipped ? '✓ 當前已轉職此職業' : '⚡ 模擬轉職 / 設為當前職業'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 點擊背景遮罩關閉 Modal
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') {
+        closeModal();
+      }
+    });
+
+    // ESC 鍵關閉 Modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const dm = document.getElementById('detailModal');
+        const ov = document.getElementById('class-codex-overlay');
+        if (dm && !dm.classList.contains('hidden')) {
+          closeModal();
+        } else if (ov && !ov.classList.contains('hidden')) {
+          closeClassCodexOverlay();
+        }
+      }
+    });
+
+    // 初始化頂部快速選單（12系路線）
+    function initHudQuickSelectors() {
+      const pathSel = document.getElementById('hudQuickPathSelect');
+      if (pathSel) {
+        pathSel.innerHTML = PATH_LINES.map(p => {
+          const num = String(p.pathId).padStart(2, '0');
+          return `<option value="${p.pathId}">#${num} ${p.seriesName}${p.isHidden ? ' [LR]' : ''}</option>`;
+        }).join('');
+      }
+    }
+
+    // 從頂部12系路線下拉選單快速裝備職業卡（維持當前階級，若未裝備則從新手階級開始）
+    function quickEquipFromSelect() {
+      const pathSel = document.getElementById('hudQuickPathSelect');
+      if (!pathSel) return;
+      const pathId = parseInt(pathSel.value, 10);
+      const tier = activeJob ? activeJob.tier : 0;
+      equipJob(pathId, tier, true);
+    }
+
+    // 開關頂部狀態欄裝備職業卡抽屜
+    function toggleHudEquipDrawer(forceState) {
+      isHudDrawerOpen = typeof forceState === 'boolean' ? forceState : !isHudDrawerOpen;
+      const drawer = document.getElementById('hudEquipDrawer');
+      const chevron = document.getElementById('hudDrawerChevron');
+      if (!drawer) return;
+
+      if (isHudDrawerOpen) {
+        drawer.classList.remove('hidden');
+        if (chevron) chevron.classList.add('rotate-180');
+        renderHudDrawerContent();
+      } else {
+        drawer.classList.add('hidden');
+        if (chevron) chevron.classList.remove('rotate-180');
+      }
+    }
+
+    // 切換主/副命格卡槽
+    function selectEquipSlot(slotIdx) {
+      activeSlotIndex = slotIdx;
+      activeJob = equippedSlots[activeSlotIndex];
+      updateHUD();
+      renderMainContent();
+      persistClassCodexState();
+      const slotName = slotIdx === 0 ? '主命格卡槽' : '副命格卡槽';
+      if (activeJob) {
+        const path = PATH_LINES.find(p => p.pathId === activeJob.pathId);
+        const job = path.jobs.find(j => j.tier === activeJob.tier);
+        showToast(`已切換至【${slotName}】：${job.exactString}`);
+      } else {
+        showToast(`已切換至【${slotName}】：目前為無覺醒未裝備狀態`);
+      }
+    }
+
+    // 交換主副卡槽內容
+    function swapEquipSlots() {
+      const temp = equippedSlots[0];
+      equippedSlots[0] = equippedSlots[1];
+      equippedSlots[1] = temp;
+      activeJob = equippedSlots[activeSlotIndex];
+      updateHUD();
+      renderMainContent();
+      persistClassCodexState();
+      showToast('⇄ 已交換主命格卡與副命格卡！');
+    }
+
+    // 隨機覺醒抽取一張職業卡並裝備
+    function randomEquipJob() {
+      const randomPath = PATH_LINES[Math.floor(Math.random() * PATH_LINES.length)];
+      const randomTier = Math.floor(Math.random() * TIER_INFO.length);
+      equipJob(randomPath.pathId, randomTier, true);
+    }
+
+    // 卸下當前卡槽職業卡（進入無覺醒者狀態）
+    function unequipCurrentJob() {
+      equippedSlots[activeSlotIndex] = null;
+      activeJob = null;
+      updateHUD();
+      renderMainContent();
+      persistClassCodexState();
+      showToast('已卸下當前職業卡，進入【無覺醒者】無職業狀態');
+    }
+
+    // 在圖鑑中定位並開啟當前裝備職業卡
+    function locateEquippedJobInView() {
+      if (!activeJob) {
+        toggleHudEquipDrawer(false);
+        setViewMode('unawakened');
+        showToast('目前為無覺醒狀態，已切換至【無覺醒者】專屬面板');
+        return;
+      }
+      toggleHudEquipDrawer(false);
+      if (currentView !== 'tier') {
+        setViewMode('tier');
+      }
+      selectTier(activeJob.tier);
+      syncTierItemTitle(activeJob.pathId, activeJob.tier);
+      const path = PATH_LINES.find(p => p.pathId === activeJob.pathId);
+      const job = path.jobs.find(j => j.tier === activeJob.tier);
+      showToast(`已定位至【${TIER_INFO[activeJob.tier].label}】${job.exactString}`);
+    }
+
+    // 模擬轉職 / 裝備職業
+    function equipJob(pathId, tier, skipModalRefresh = false) {
+      equippedSlots[activeSlotIndex] = { pathId, tier };
+      activeJob = equippedSlots[activeSlotIndex];
+      updateHUD();
+      renderMainContent();
+      persistClassCodexState();
+      if (!skipModalRefresh) {
+        openJobModal(pathId, tier); // 更新 Modal 按鈕狀態
+      }
+
+      const path = PATH_LINES.find(p => p.pathId === pathId);
+      const job = path.jobs.find(j => j.tier === tier);
+      const slotLabel = activeSlotIndex === 0 ? '主命格卡' : '副命格卡';
+      showToast(`系統提示：【${slotLabel}】已裝備【${job.exactString}】！`);
+    }
+
+    // 更新頂部玩家 HUD 狀態欄
+    function updateHUD() {
+      const slotTag = document.getElementById('hudSlotTag');
+      const hiddenPill = document.getElementById('hudHiddenPill');
+      const statMini = document.getElementById('hudStatMini');
+
+      if (slotTag) {
+        slotTag.textContent = activeSlotIndex === 0 ? '主命格卡' : '副命格卡';
+        slotTag.className = activeSlotIndex === 0
+          ? 'text-[10px] font-cyber px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/35'
+          : 'text-[10px] font-cyber px-1.5 py-0.2 rounded bg-purple-500/15 text-purple-300 border border-purple-500/35';
+      }
+
+      if (!activeJob) {
+        // 無覺醒 / 未裝備職業卡狀態
+        document.getElementById('hudAvatarBadge').textContent = '無';
+        document.getElementById('hudAvatarBadge').className = 'w-9 h-9 rounded-lg bg-rose-950/60 border border-rose-500/50 flex items-center justify-center text-sm font-black text-rose-300 shrink-0';
+        document.getElementById('hudFullTitle').textContent = '無覺醒者 · 未裝備職業卡';
+        document.getElementById('hudTier').textContent = '無階級（不可轉職）';
+        document.getElementById('hudPathName').textContent = '無職業生存路徑';
+        document.getElementById('hudPower').textContent = '0';
+        document.getElementById('mobileJobShort').textContent = '無覺醒者';
+        const genderBadgeBtn = document.getElementById('hudGenderBadgeBtn');
+        if (genderBadgeBtn) {
+          if (equippedGender === 'female') {
+            genderBadgeBtn.textContent = '♀ 女角';
+            genderBadgeBtn.className = 'text-[10px] font-bold px-1.5 py-0.2 rounded bg-pink-500/20 text-pink-300 border border-pink-400/45 hover:brightness-110 transition-all cursor-pointer';
+          } else {
+            genderBadgeBtn.textContent = '♂ 男角';
+            genderBadgeBtn.className = 'text-[10px] font-bold px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-400/45 hover:brightness-110 transition-all cursor-pointer';
+          }
+        }
+        const maleBtn = document.getElementById('hudGenderMaleBtn');
+        const femaleBtn = document.getElementById('hudGenderFemaleBtn');
+        if (maleBtn && femaleBtn) {
+          if (equippedGender === 'male') {
+            maleBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all bg-sky-500/25 border-sky-400 text-sky-200 shadow-sm cursor-pointer';
+            femaleBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all bg-panel border-slate-700 text-slate-400 hover:text-pink-300 hover:border-pink-400/50 cursor-pointer';
+          } else {
+            maleBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all bg-panel border-slate-700 text-slate-400 hover:text-sky-300 hover:border-sky-400/50 cursor-pointer';
+            femaleBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all bg-pink-500/25 border-pink-400 text-pink-200 shadow-sm cursor-pointer';
+          }
+        }
+        if (hiddenPill) hiddenPill.classList.add('hidden');
+        if (statMini) statMini.textContent = '念系統 2.0 待啟用';
+        if (isHudDrawerOpen) renderHudDrawerContent();
+        syncLauncherHUD();
+        return;
+      }
+
+      const path = PATH_LINES.find(p => p.pathId === activeJob.pathId);
+      const job = path.jobs.find(j => j.tier === activeJob.tier);
+      const tierMeta = TIER_INFO[activeJob.tier];
+      const power = calculateCombatPower(path, activeJob.tier);
+      const scaled = getScaledStats(path.baseStats, activeJob.tier, path.isHidden);
+
+      const genderBadgeBtn = document.getElementById('hudGenderBadgeBtn');
+      if (genderBadgeBtn) {
+        if (equippedGender === 'female') {
+          genderBadgeBtn.textContent = '♀ 女角';
+          genderBadgeBtn.className = 'text-[10px] font-bold px-1.5 py-0.2 rounded bg-pink-500/20 text-pink-300 border border-pink-400/45 hover:brightness-110 transition-all cursor-pointer';
+        } else {
+          genderBadgeBtn.textContent = '♂ 男角';
+          genderBadgeBtn.className = 'text-[10px] font-bold px-1.5 py-0.2 rounded bg-sky-500/20 text-sky-300 border border-sky-400/45 hover:brightness-110 transition-all cursor-pointer';
+        }
+      }
+
+      const maleBtn = document.getElementById('hudGenderMaleBtn');
+      const femaleBtn = document.getElementById('hudGenderFemaleBtn');
+      if (maleBtn && femaleBtn) {
+        if (equippedGender === 'male') {
+          maleBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all bg-sky-500/25 border-sky-400 text-sky-200 shadow-sm cursor-pointer';
+          femaleBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all bg-panel border-slate-700 text-slate-400 hover:text-pink-300 hover:border-pink-400/50 cursor-pointer';
+        } else {
+          maleBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all bg-panel border-slate-700 text-slate-400 hover:text-sky-300 hover:border-sky-400/50 cursor-pointer';
+          femaleBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all bg-pink-500/25 border-pink-400 text-pink-200 shadow-sm cursor-pointer';
+        }
+      }
+
+      const avatarBadge = document.getElementById('hudAvatarBadge');
+      const hudGender = equippedGender;
+      avatarBadge.innerHTML = generateMiniCharacterSVG(activeJob.pathId, activeJob.tier, hudGender, 34);
+      avatarBadge.className = path.isHidden
+        ? 'w-9 h-9 rounded-lg bg-amber-950/70 border border-amber-400/70 flex items-center justify-center text-sm font-black text-amber-300 shrink-0 shadow-[0_0_10px_rgba(251,191,36,0.25)]'
+        : 'w-9 h-9 rounded-lg bg-slate-800 border border-sky-500/50 flex items-center justify-center text-sm font-black text-sky-300 shrink-0 shadow-inner';
+
+      document.getElementById('hudFullTitle').textContent = job.exactString;
+      document.getElementById('hudTier').textContent = tierMeta.label;
+      document.getElementById('hudPathName').textContent = path.seriesName;
+      document.getElementById('hudPower').textContent = power;
+      document.getElementById('mobileJobShort').textContent = `${tierMeta.label}·${job.fantasy}`;
+
+      if (hiddenPill) {
+        if (path.isHidden) hiddenPill.classList.remove('hidden');
+        else hiddenPill.classList.add('hidden');
+      }
+
+      if (statMini) {
+        statMini.textContent = `武${scaled[0]} 靈${scaled[1]} 智${scaled[2]}`;
+      }
+
+      if (isHudDrawerOpen) {
+        renderHudDrawerContent();
+      }
+      syncLauncherHUD();
+    }
+
+    // 渲染頂部裝備職業卡抽屜內部狀態
+    function renderHudDrawerContent() {
+      const slotGrid = document.getElementById('hudSlotSelectorGrid');
+      const previewBox = document.getElementById('hudDrawerCardPreview');
+      const pathSel = document.getElementById('hudQuickPathSelect');
+
+      if (activeJob && pathSel) {
+        pathSel.value = String(activeJob.pathId);
+      }
+
+      if (slotGrid) {
+        slotGrid.innerHTML = [0, 1].map(idx => {
+          const slotData = equippedSlots[idx];
+          const isCurrent = activeSlotIndex === idx;
+          const slotTitle = idx === 0 ? '卡槽 I · 主命格' : '卡槽 II · 副命格';
+          let jobLabel = '空置（無覺醒狀態）';
+          let subLabel = '點擊切換至此卡槽';
+
+          if (slotData) {
+            const p = PATH_LINES.find(item => item.pathId === slotData.pathId);
+            const j = p.jobs.find(item => item.tier === slotData.tier);
+            jobLabel = j.exactString;
+            subLabel = `${TIER_INFO[slotData.tier].label} · 戰力 ${calculateCombatPower(p, slotData.tier)}`;
+          }
+
+          return `
+            <button type="button" onclick="selectEquipSlot(${idx})" class="text-left p-2.5 rounded-xl border transition-all ${
+              isCurrent
+                ? 'bg-sky-500/15 border-sky-400 shadow-[0_0_12px_rgba(6,182,212,0.2)]'
+                : 'bg-void/80 border-slate-800 hover:border-slate-600'
+            }">
+              <div class="flex items-center justify-between text-[10px] mb-1">
+                <span class="font-bold ${isCurrent ? 'text-sky-300' : 'text-slate-400'}">${slotTitle}</span>
+                ${isCurrent ? '<span class="text-emerald-400 font-bold">● 啟用中</span>' : ''}
+              </div>
+              <div class="text-xs font-bold text-white truncate">${jobLabel}</div>
+              <div class="text-[10px] text-slate-400 truncate mt-0.5">${subLabel}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (previewBox) {
+        if (!activeJob) {
+          previewBox.innerHTML = `
+            <div class="flex items-center justify-between text-xs text-rose-300 font-bold">
+              <span>⚠️ 當前卡槽未裝備任何職業卡</span>
+              <span class="text-[10px] font-cyber text-slate-400">UNAWAKENED</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              處於無覺醒者狀態，無法使用五階職業技能。可從上方選單指定職業卡、點擊「隨機覺醒」，或前往「無覺醒者」分頁查看念系統2.0。
+            </p>
+          `;
+          return;
+        }
+
+        const path = PATH_LINES.find(p => p.pathId === activeJob.pathId);
+        const job = path.jobs.find(j => j.tier === activeJob.tier);
+        const scaled = getScaledStats(path.baseStats, activeJob.tier, path.isHidden);
+
+        previewBox.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black ${path.isHidden ? 'text-amber-300' : 'text-sky-200'} truncate">${job.exactString}</span>
+            <span class="text-[10px] font-cyber text-amber-400 shrink-0">CP ${calculateCombatPower(path, activeJob.tier)}</span>
+          </div>
+          <div class="grid grid-cols-6 gap-1 text-center pt-1">
+            ${STAT_LABELS.map((lbl, i) => `
+              <div class="bg-panel rounded-lg py-1 px-0.5 border border-slate-800">
+                <div class="text-[9px] text-slate-400">${lbl}</div>
+                <div class="text-[11px] font-cyber font-bold text-white">${scaled[i]}</div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${job.skills.map(sk => `
+              <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/15 border border-purple-500/30 text-purple-200">
+                ⚡ ${sk.name}
+              </span>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function openCurrentJobModal() {
+      if (!activeJob) {
+        setViewMode('unawakened');
+        showToast('目前為【無覺醒者】未裝備職業卡狀態，已為您開啟無覺醒者檔案！');
+        return;
+      }
+      openJobModal(activeJob.pathId, activeJob.tier);
+    }
+
+    // 生成六維屬性 SVG 雷達圖
+    function generateRadarSVG(stats, isHidden) {
+      const size = 150;
+      const center = size / 2;
+      const radius = 52;
+      const angles = [-90, -30, 30, 90, 150, 210].map(deg => deg * Math.PI / 180);
+
+      // 背景網格多邊形
+      const gridLevels = [0.33, 0.66, 1.0];
+      const gridsHTML = gridLevels.map(level => {
+        const pts = angles.map(ang => {
+          const x = center + radius * level * Math.cos(ang);
+          const y = center + radius * level * Math.sin(ang);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="1" />`;
+      }).join('');
+
+      // 軸線
+      const axesHTML = angles.map(ang => {
+        const x = center + radius * Math.cos(ang);
+        const y = center + radius * Math.sin(ang);
+        return `<line x1="${center}" y1="${center}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.18)" stroke-width="1" />`;
+      }).join('');
+
+      // 數值多邊形
+      const dataPts = stats.map((val, idx) => {
+        const r = (val / 100) * radius;
+        const x = center + r * Math.cos(angles[idx]);
+        const y = center + r * Math.sin(angles[idx]);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+
+      const strokeColor = isHidden ? '#fbbf24' : '#06b6d4';
+      const fillColor = isHidden ? 'rgba(251, 191, 36, 0.25)' : 'rgba(6, 182, 212, 0.25)';
+
+      // 頂點標籤
+      const labelsHTML = angles.map((ang, idx) => {
+        const labelR = radius + 16;
+        const x = center + labelR * Math.cos(ang);
+        const y = center + labelR * Math.sin(ang) + 3;
+        return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="bold">${STAT_LABELS[idx]}</text>`;
+      }).join('');
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="overflow-visible">
+          ${gridsHTML}
+          ${axesHTML}
+          <polygon points="${dataPts}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="2" />
+          ${labelsHTML}
+        </svg>
+      `;
+    }
+
+    // 顯示 Toast 提示
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // 簡易 HTML 跳脫
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+  
+
+    // =========================================================================
+    // 都市靈能·萬界轉職面板 與 主遊戲 (紅塵內功) 深度連動橋接器
+    // =========================================================================
+    window.openClassCodexOverlay = function() {
+      const ov = document.getElementById('class-codex-overlay');
+      if (ov) {
+        ov.classList.remove('hidden');
+        ov.classList.add('flex');
+        ov.style.display = 'flex';
+      }
+    };
+
+    window.closeClassCodexOverlay = function() {
+      const ov = document.getElementById('class-codex-overlay');
+      if (ov) {
+        ov.classList.add('hidden');
+        ov.classList.remove('flex');
+        ov.style.display = 'none';
+      }
+    };
+
+    function syncLauncherHUD() {
+      const avatarEl = document.getElementById('launcherJobAvatar');
+      const titleEl = document.getElementById('launcherJobTitle');
+      const slotEl = document.getElementById('launcherSlotBadge');
+      const powerEl = document.getElementById('launcherJobPower');
+      if (!avatarEl || !titleEl || !slotEl || !powerEl) return;
+
+      slotEl.textContent = activeSlotIndex === 0 ? '主卡槽' : '副卡槽';
+      slotEl.className = activeSlotIndex === 0
+        ? 'text-[10px] font-bold text-emerald-300'
+        : 'text-[10px] font-bold text-purple-300';
+
+      if (!activeJob) {
+        avatarEl.innerHTML = '<span class="text-xs font-black text-rose-300">無</span>';
+        titleEl.textContent = '無覺醒者 · 未裝備職業卡';
+        powerEl.textContent = '0';
+        const launcherGenderEl = document.getElementById('launcherGenderBadge');
+        if (launcherGenderEl) {
+          launcherGenderEl.textContent = equippedGender === 'female' ? '♀女' : '♂男';
+          launcherGenderEl.className = equippedGender === 'female'
+            ? 'text-[10px] font-bold text-pink-300'
+            : 'text-[10px] font-bold text-sky-300';
+        }
+        window.ClassCodexBonus = {
+          equipped: false,
+          gender: equippedGender,
+          exactString: '無覺醒者',
+          combatPower: 0,
+          atkMultiplier: 1.0,
+          hpMultiplier: 1.0,
+          mpMultiplier: 1.0,
+          critBonus: 0,
+          dropBonus: 0
+        };
+      } else {
+        const path = PATH_LINES.find(p => p.pathId === activeJob.pathId);
+        const job = path.jobs.find(j => j.tier === activeJob.tier);
+        const powerStr = calculateCombatPower(path, activeJob.tier);
+        const rawPower = Number(powerStr.replace(/,/g, '')) || 0;
+        const scaled = getScaledStats(path.baseStats, activeJob.tier, path.isHidden);
+        const hudGender = equippedGender;
+        const launcherGenderEl = document.getElementById('launcherGenderBadge');
+        if (launcherGenderEl) {
+          launcherGenderEl.textContent = equippedGender === 'female' ? '♀女' : '♂男';
+          launcherGenderEl.className = equippedGender === 'female'
+            ? 'text-[10px] font-bold text-pink-300'
+            : 'text-[10px] font-bold text-sky-300';
+        }
+
+        avatarEl.innerHTML = generateMiniCharacterSVG(activeJob.pathId, activeJob.tier, hudGender, 30);
+        titleEl.textContent = job.exactString;
+        powerEl.textContent = powerStr;
+
+        // 計算提供給主遊戲的六維與戰力加成係數
+        window.ClassCodexBonus = {
+          equipped: true,
+          gender: equippedGender,
+          pathId: activeJob.pathId,
+          tier: activeJob.tier,
+          tierLabel: TIER_INFO[activeJob.tier].label,
+          seriesName: path.seriesName,
+          exactString: job.exactString,
+          fantasy: job.fantasy,
+          modern: job.modern,
+          isHidden: path.isHidden,
+          combatPower: rawPower,
+          stats: {
+            force: scaled[0],
+            spirit: scaled[1],
+            wisdom: scaled[2],
+            craft: scaled[3],
+            influence: scaled[4],
+            luck: scaled[5]
+          },
+          atkMultiplier: +(1 + (scaled[0] + scaled[1]) * 0.0025 + activeJob.tier * 0.08).toFixed(3),
+          hpMultiplier: +(1 + (scaled[0] + scaled[3]) * 0.002 + activeJob.tier * 0.06).toFixed(3),
+          mpMultiplier: +(1 + (scaled[1] + scaled[2]) * 0.0025 + activeJob.tier * 0.07).toFixed(3),
+          critBonus: +(scaled[2] * 0.05 + (path.isHidden ? 5 : 0)).toFixed(1),
+          dropBonus: +(scaled[5] * 0.1 + (path.isHidden ? 10 : 0)).toFixed(1)
+        };
+      }
+
+      window.dispatchEvent(new CustomEvent('classCodexUpdated', { detail: window.ClassCodexBonus }));
+    }
+
+    // =========================================================================
+    // 都市靈能·萬界轉職系統圖鑑核心模組：滑鼠範圍內自由拖曳移動控制器
+    // （支援：1. 懸浮「轉職命格」膠囊按鈕拖曳  2. 圖鑑視窗標題列拖曳）
+    // =========================================================================
+    (function initClassCodexDraggable() {
+      const STORAGE_KEY_LAUNCHER = 'wuxia_codex_launcher_pos_v1';
+      const STORAGE_KEY_WINDOW = 'wuxia_codex_window_pos_v1';
+
+      // 1) 懸浮啟動膠囊 (#codex-launcher-bar) 在安全邊界範圍內自由移動
+      const launcherBar = document.getElementById('codex-launcher-bar');
+      const launcherBtn = document.getElementById('openClassCodexBtn');
+      if (launcherBar && launcherBtn) {
+        const MARGIN = 12; // 距離視窗四邊保留的安全邊界 (px)
+        let isPointerDown = false;
+        let hasDragged = false;
+        let startMouseX = 0;
+        let startMouseY = 0;
+        let startLeft = 0;
+        let startTop = 0;
+
+        const clampLauncherPos = (left, top) => {
+          const rect = launcherBar.getBoundingClientRect();
+          const maxLeft = Math.max(MARGIN, window.innerWidth - rect.width - MARGIN);
+          const maxTop = Math.max(MARGIN, window.innerHeight - rect.height - MARGIN);
+          return {
+            left: Math.min(Math.max(MARGIN, left), maxLeft),
+            top: Math.min(Math.max(MARGIN, top), maxTop)
+          };
+        };
+
+        const applyLauncherPos = (left, top, save = false) => {
+          const clamped = clampLauncherPos(left, top);
+          launcherBar.style.right = 'auto';
+          launcherBar.style.bottom = 'auto';
+          launcherBar.style.left = `${clamped.left}px`;
+          launcherBar.style.top = `${clamped.top}px`;
+          if (save) {
+            try {
+              localStorage.setItem(STORAGE_KEY_LAUNCHER, JSON.stringify(clamped));
+            } catch (_) {}
+          }
+        };
+
+        // 還原上次拖曳儲存的位置
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LAUNCHER) || 'null');
+          if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+            requestAnimationFrame(() => applyLauncherPos(saved.left, saved.top, false));
+          }
+        } catch (_) {}
+
+        let activePointerId = null;
+
+        launcherBar.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          isPointerDown = true;
+          hasDragged = false;
+          activePointerId = e.pointerId;
+          const rect = launcherBar.getBoundingClientRect();
+          startMouseX = e.clientX;
+          startMouseY = e.clientY;
+          startLeft = rect.left;
+          startTop = rect.top;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!isPointerDown || e.pointerId !== activePointerId) return;
+          const dx = e.clientX - startMouseX;
+          const dy = e.clientY - startMouseY;
+          if (!hasDragged && Math.hypot(dx, dy) > 5) {
+            hasDragged = true;
+            launcherBar.classList.add('is-dragging');
+            try {
+              launcherBar.setPointerCapture(e.pointerId);
+            } catch (_) {}
+          }
+          if (hasDragged) {
+            applyLauncherPos(startLeft + dx, startTop + dy, false);
+          }
+        });
+
+        const endLauncherDrag = (e) => {
+          if (!isPointerDown || e.pointerId !== activePointerId) return;
+          const wasDragged = hasDragged;
+          isPointerDown = false;
+          hasDragged = false;
+          activePointerId = null;
+          launcherBar.classList.remove('is-dragging');
+          try {
+            if (launcherBar.hasPointerCapture && launcherBar.hasPointerCapture(e.pointerId)) {
+              launcherBar.releasePointerCapture(e.pointerId);
+            }
+          } catch (_) {}
+
+          if (wasDragged) {
+            const rect = launcherBar.getBoundingClientRect();
+            applyLauncherPos(rect.left, rect.top, true);
+            // 僅在確實發生拖曳位移時，攔截緊隨其後的 click 事件
+            const suppressClick = (ev) => {
+              ev.stopImmediatePropagation();
+              ev.preventDefault();
+            };
+            launcherBar.addEventListener('click', suppressClick, { capture: true, once: true });
+            setTimeout(() => {
+              launcherBar.removeEventListener('click', suppressClick, { capture: true });
+            }, 80);
+          } else {
+            // 未發生拖曳（純點擊 / 輕觸），確保立即打開「都市靈能·萬界轉職系統圖鑑」
+            if (e.type === 'pointerup' && typeof window.openClassCodexOverlay === 'function') {
+              const ov = document.getElementById('class-codex-overlay');
+              if (ov && ov.classList.contains('hidden')) {
+                window.openClassCodexOverlay();
+              }
+            }
+          }
+        };
+
+        window.addEventListener('pointerup', endLauncherDrag);
+        window.addEventListener('pointercancel', endLauncherDrag);
+
+        window.addEventListener('resize', () => {
+          if (launcherBar.style.left && launcherBar.style.top) {
+            applyLauncherPos(parseFloat(launcherBar.style.left), parseFloat(launcherBar.style.top), false);
+          }
+        });
+      }
+
+      // 2) 萬界轉職系統圖鑑主視窗 (#class-codex-window) 透過頂部標題列在範圍內自由移動
+      const codexWindow = document.getElementById('class-codex-window');
+      const dragHandle = document.getElementById('class-codex-drag-handle');
+      const codexOverlay = document.getElementById('class-codex-overlay');
+
+      if (codexWindow && dragHandle && codexOverlay) {
+        let isDraggingWin = false;
+        let winStartX = 0;
+        let winStartY = 0;
+        let winOrigLeft = 0;
+        let winOrigTop = 0;
+
+        // 限制視窗移動範圍：確保四邊保留在可視範圍內，且頂部標題列始終可被滑鼠抓握
+        const clampWindowPos = (left, top) => {
+          const rect = codexWindow.getBoundingClientRect();
+          const minVisibleX = Math.min(180, rect.width * 0.35);
+          const minLeft = -(rect.width - minVisibleX);
+          const maxLeft = window.innerWidth - minVisibleX;
+          const minTop = 8;
+          const maxTop = Math.max(8, window.innerHeight - 72);
+          return {
+            left: Math.min(Math.max(minLeft, left), maxLeft),
+            top: Math.min(Math.max(minTop, top), maxTop)
+          };
+        };
+
+        const applyWindowPos = (left, top, save = false) => {
+          const clamped = clampWindowPos(left, top);
+          codexWindow.style.transform = 'none';
+          codexWindow.style.left = `${clamped.left}px`;
+          codexWindow.style.top = `${clamped.top}px`;
+          if (save) {
+            try {
+              localStorage.setItem(STORAGE_KEY_WINDOW, JSON.stringify(clamped));
+            } catch (_) {}
+          }
+        };
+
+        const centerCodexWindow = (clearStorage = false) => {
+          codexWindow.style.left = '50%';
+          codexWindow.style.top = '3vh';
+          codexWindow.style.transform = 'translateX(-50%)';
+          if (clearStorage) {
+            try {
+              localStorage.removeItem(STORAGE_KEY_WINDOW);
+            } catch (_) {}
+          }
+        };
+
+        // 開啟圖鑑時套用上次移動的位置（確保仍在安全可視範圍內）
+        const origOpen = window.openClassCodexOverlay;
+        window.openClassCodexOverlay = function() {
+          if (typeof origOpen === 'function') origOpen();
+          try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_WINDOW) || 'null');
+            if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+              requestAnimationFrame(() => applyWindowPos(saved.left, saved.top, false));
+            }
+          } catch (_) {}
+        };
+
+        // 點擊背景遮罩空白處亦可關閉圖鑑
+        codexOverlay.addEventListener('click', (e) => {
+          if (e.target === codexOverlay) {
+            window.closeClassCodexOverlay();
+          }
+        });
+
+        // 雙擊標題列快速置中復位
+        dragHandle.addEventListener('dblclick', (e) => {
+          if (e.target.closest('button, input, select, a, #hudEquipWrapper')) return;
+          centerCodexWindow(true);
+          if (typeof showToast === 'function') {
+            showToast('圖鑑視窗已置中復位');
+          }
+        });
+
+        dragHandle.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          // 點擊標題列內的按鈕、下拉選單或裝備抽屜時不觸發視窗拖曳
+          if (e.target.closest('button, input, select, a, #hudEquipWrapper')) return;
+
+          isDraggingWin = true;
+          const rect = codexWindow.getBoundingClientRect();
+          winStartX = e.clientX;
+          winStartY = e.clientY;
+          winOrigLeft = rect.left;
+          winOrigTop = rect.top;
+          codexWindow.style.transform = 'none';
+          codexWindow.style.left = `${winOrigLeft}px`;
+          codexWindow.style.top = `${winOrigTop}px`;
+          dragHandle.setPointerCapture(e.pointerId);
+        });
+
+        dragHandle.addEventListener('pointermove', (e) => {
+          if (!isDraggingWin) return;
+          const dx = e.clientX - winStartX;
+          const dy = e.clientY - winStartY;
+          applyWindowPos(winOrigLeft + dx, winOrigTop + dy, false);
+        });
+
+        const endWinDrag = (e) => {
+          if (!isDraggingWin) return;
+          isDraggingWin = false;
+          if (dragHandle.hasPointerCapture && dragHandle.hasPointerCapture(e.pointerId)) {
+            dragHandle.releasePointerCapture(e.pointerId);
+          }
+          const rect = codexWindow.getBoundingClientRect();
+          applyWindowPos(rect.left, rect.top, true);
+        };
+
+        dragHandle.addEventListener('pointerup', endWinDrag);
+        dragHandle.addEventListener('pointercancel', endWinDrag);
+
+        window.addEventListener('resize', () => {
+          if (codexWindow.style.transform === 'none' && codexWindow.style.left) {
+            applyWindowPos(parseFloat(codexWindow.style.left), parseFloat(codexWindow.style.top), false);
+          }
+        });
+      }
+    })();
+
+    </script>
     <script src="./js/app.js"></script>
   </body>
 </html>
